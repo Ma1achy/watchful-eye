@@ -69,7 +69,11 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
   /* the area it's been keeping to: once it has stayed around one patch of the sea for a while, places there count for less and less, and after a minute or two it goes somewhere else altogether */
   var home=null; function homeDist(tx,ty){ return home? Math.hypot(tx-home.tx,(ty-home.ty)*TSY/TSX) : 99; }
   function dwell(){ return home? Math.min(1,Math.max(0,(tNow-home.t-25)/50)) : 0; }
-  function pick(cur,Rf,away){ var sea=opt.sea; if(!sea) return draw(cur);
+  /* a watched match that's ready is what it goes to: put down where the trip leads (the same draws of how far and which way), out of view */
+  function pickWatched(cur,R0,away){ var sea=opt.sea, best=null, bs=-Infinity; if(!sea.watchedReady||!sea.watchedReady()) return null;
+    for(var k=0;k<14;k++){ var c=draw(cur,k<9?R0:R0+k-8); if(!sea.offscreen(c.tx,c.ty)) continue; var s=rng()*3-(beenAt(c.tx,c.ty)?8:0)-(homeDist(c.tx,c.ty)<6?(away?9:3.5*dwell()):0); if(s>bs){ bs=s; best=c; } }
+    if(!best||!(best.I=sea.sendWatched(best.tx,best.ty))) return null; return best; }
+  function pick(cur,Rf,away){ var sea=opt.sea; if(!sea) return draw(cur); var wp=pickWatched(cur,Rf||tripLen(),away); if(wp) return wp;
     var R0=Rf||tripLen(), pool=sea.pool(), est=pool.length? (pool[0].s+(pool[1]||pool[0]).s+(pool[2]||pool[0]).s)/3 : 0, C=[], tw=0;
     for(var k=0;k<9;k++){ var c=draw(cur,R0), dd=Math.hypot(c.tx-cur.tx,(c.ty-cur.ty)*TSY/TSX), I=sea.scout(c.tx,c.ty,dd<3.2?5.5+2.4*dd:4.6+2.2*Math.log(1+dd)/Math.LN2); c.I=I; c.s=(I?I.s-(eye&&I.kind===eye.kind?1.5:0):est)-(beenAt(c.tx,c.ty,I?I.slot:null)?8:0)-(homeDist(c.tx,c.ty)<6?(away?9:3.5*dwell()):0)-(hopLeft<=0&&dd<3.5?1.6:0); c.w=Math.exp(c.s/1.3); tw+=c.w; C.push(c); }
     if(sea.remotes){ sea.remotes().forEach(function(I){ if(beenAt(I.tx,I.ty,I.slot)) return; var c={tx:I.tx,ty:I.ty,I:I,s:I.s,remote:1}; c.w=Math.exp(c.s/1.3)*(mood==='voyage'||away?4:1.4+2*dwell()); tw+=c.w; C.push(c); }); }   // live games far off: a long way to go, so only now and then (a voyage's first choice)
@@ -96,7 +100,7 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
     var cur=boardAt(cam.x,cam.y), tx, ty, sd=rng()<.5?0:1;
     if(first){ var ch0=opt.sea? pick(cur,2+rng()*3) : null; if(ch0){ tx=ch0.tx; ty=ch0.ty; if(ch0.I) sd=ch0.I.side; } else { var R=2+rng()*3, an=rng()*Math.PI*2; tx=cur.tx+Math.round(Math.cos(an)*R); ty=cur.ty+Math.round(Math.sin(an)*R*.8); if(tx===cur.tx&&ty===cur.ty) tx+=1; } }   // the opening goes where the eye would: the best of what's there   // in on a match at its edge: just won, or about to begin
     else { var ch=pick(cur,away?(rng()<.5?22+rng()*25:9+rng()*12):hopLeft>0?1+rng()*1.6:mood==='voyage'?22+rng()*25:null,away); /* a voyage: a long way off, to the best game out there */ tx=ch.tx; ty=ch.ty; if(ch.I&&rng()<.8) sd=ch.I.side; eye={t:tNow,tx:tx,ty:ty,why:ch.I?ch.I.why:[],s:ch.I?ch.I.s:0,kind:ch.I?ch.I.kind:'',mood:hopLeft>0?'hop':mood==='voyage'?'voyage':'leap'}; if(typeof window!=='undefined') window.__eye=eye; }
-    trip(tx,ty,sd,first,mood==='voyage'?'crane':null); }
+    trip(tx,ty,sd,first,mood==='voyage'?'crane':null); if(first&&opt.sea&&opt.sea.openOn) opt.sea.openOn(tx,ty,tNow+.4*shots[0].dur); }
   // roaming: the camera steered by hand, so to speak, until something under it is worth stopping for
   function startRoam(m){ shots=[]; target=null; settledAt=-1; var an=rng()*Math.PI*2; if(typeof window!=='undefined'){ (window.__shotlog||(window.__shotlog=[])).push({t:tNow,k:'roam-'+m,from:+(cam.cs/def).toFixed(3)}); }
     roam={m:m,t0:tNow,dur:m==='wander'?11+rng()*9:m==='perch'?7+rng()*8:3.5+rng()*3, h:an, turn:0, seg:0, zig:rng()<.55, sp:m==='wander'?TSX*(.45+rng()*.35):m==='soar'?TSX*(2.2+rng()*1.6):TSX*(.08+rng()*.1),
@@ -114,6 +118,9 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
         var sc=I.s+(I.why.some(function(w){ return /^soon|spin|cannon|tst|pc|ko/.test(w); })?2:0)-.25*Math.hypot(dx,dy*1.5)-(beenAt(c0.tx+dx,c0.ty+dy,I.slot)?8:0); if(!best||sc>best.sc) best={sc:sc,tx:c0.tx+dx,ty:c0.ty+dy,I:I}; }
       var thr=ref*(R.m==='wander'?.85:.95)-age*.06;
       if(best&&(best.sc>=thr||age>R.dur)){ roam=null; eye={t:t,tx:best.tx,ty:best.ty,why:best.I.why,s:best.I.s,kind:best.I.kind,mood:R.m}; if(typeof window!=='undefined') window.__eye=eye;
+        // with a watched match ready, that's where it goes instead: just past the edge of the view, the way it was heading
+        if(opt.sea.watchedReady&&opt.sea.watchedReady()) for(var ah=1;ah<9;ah++){ var wx=c0.tx+Math.round(Math.cos(R.h)*(span+ah)), wy=c0.ty+Math.round(Math.sin(R.h)*(span+ah)*.8), Iw=opt.sea.offscreen(wx,wy)?opt.sea.sendWatched(wx,wy):null;
+          if(Iw){ eye.tx=wx; eye.ty=wy; trip(wx,wy,Iw.side,false); return; } }
         trip(best.tx,best.ty,best.I.side,false); return; } }
     if(age>R.dur+(R.m==='soar'?2:8)){ roam=null; mood='leap'; excursion(false); } }
   // the style of a flight, like a camera move: a crane (up high and down), a skim (low over the boards, close enough to
@@ -213,11 +220,12 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
           if(le&&/ko|tsd|tst|pc|quad|surge/.test(le.k)&&sim-le.t<2.5&&dw>11&&!soon&&!target.cluster) nextExc=Math.min(nextExc,t+1.6+rng()*.8);
           else if(big&&fi.s>=.7*ref&&nextExc-t<3&&dw<28) nextExc=t+3;   // something's happening: see it through
           else if(fi.s<.4*ref&&dw>14&&!target.cluster) nextExc=Math.min(nextExc,t+2.5);   // nothing much: go and look elsewhere
+          var sp=opt.sea.spare?opt.sea.spare():Infinity; if(sp<10||(dw>9&&opt.sea.watchedReady&&opt.sea.watchedReady()&&!opt.sea.isWatched(target.tx,target.ty))) nextExc=Math.min(nextExc,t);   // a watched match nearly out of what's been played ahead: on to the next. Nor is one of the crowd's kept to when a watched one is ready
           var battle=fi.why.indexOf('battle')>=0, ms=fi.side, os=1-ms, scm=Math.max(fi.sc[0],fi.sc[1]), scn=Math.min(fi.sc[0],fi.sc[1]);
           if(target.cluster){   // watching a cluster: after a while (or when one of them is about to go off) down into the best of them
             if(dw>8+(target.cluster.len||6)||(dw>7&&cluHot(target.cluster))){ var bm=cluBest(target.cluster); if(bm){ var bb5=bm.both?pairView(bm.tx,bm.ty):boardView(bm.tx,bm.ty,bm.side);
                 shots=[{to:bb5,dur:3.4+rng()*.8,hold:0,path:{type:'arc'},ctrl:{x:(cam.x+bb5.x)/2+(rng()-.5)*TSX*.3,y:(cam.y+bb5.y)/2-TSY*.2},ease:{p:2,a:0},settle:{tx:bm.tx,ty:bm.ty,side:bm.side,x:bb5.x,y:bb5.y,cs:bm.both?bb5.cs:null,both:bm.both}}]; target=null; } } }
-          else if(t-lastClu>3&&dw>8&&t-cluAt>25&&nextExc-t<1.5&&dwell()<.4){   /* a cluster dives to a neighbour: not once it's been round here a while */ lastClu=t; var cl=cluster(target.tx,target.ty,ref); if(cl){ cl.from={tx:target.tx,ty:target.ty}; cl.m=cl.m.filter(function(m){ return !(m.tx===target.tx&&m.ty===target.ty); }); if(cl.m.length<2) cl=null; }   // leaving: back off over a cluster first, then down into one of the others   // several good ones close by: back off to take them all in
+          else if(t-lastClu>3&&dw>8&&t-cluAt>25&&nextExc-t<1.5&&dwell()<.4&&!(opt.sea.watchedReady&&opt.sea.watchedReady())){   /* a cluster dives to a neighbour: not once it's been round here a while */ lastClu=t; var cl=cluster(target.tx,target.ty,ref); if(cl){ cl.from={tx:target.tx,ty:target.ty}; cl.m=cl.m.filter(function(m){ return !(m.tx===target.tx&&m.ty===target.ty); }); if(cl.m.length<2) cl=null; }   // leaving: back off over a cluster first, then down into one of the others   // several good ones close by: back off to take them all in
             if(cl){ cluAt=t; var cdur=3.6+rng()*.8; nextExc=t+cdur+40;   /* the dive moves it on (and its settle sets the next leaving) */ shots=[{glance:true,to:{x:cl.x,y:cl.y,cs:cl.cs},dur:cdur,hold:0,path:{type:'line'},ease:{p:2,a:0},settle:{tx:target.tx,ty:target.ty,side:target.side,x:cl.x,y:cl.y,cs:cl.cs,cluster:cl}}]; target=null; settledAt=t+cdur; } }   // the clock starts when it gets there
           if(!target||shots.length||target.cluster){}   // over a cluster: only its own dive moves it
           else if(target.both){ if(!battle&&Math.abs(fi.sc[0]-fi.sc[1])>3.5&&scn<.45*scm&&t-lastGlance>12&&dw>6){ lastGlance=t; var sd4=fi.sc[1]>fi.sc[0]?1:0, b4=boardView(target.tx,target.ty,sd4);   // one's pulled ahead: in on it
@@ -244,7 +252,7 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
           // momentum: the move is planned from rest, and the speed (and zoom speed) the camera already has is added on top,
           // fading out over the move: u(1-u)^2 starts at the inherited speed exactly and ends at nothing
           S.mv={x:vel.x*S.dur,y:vel.y*S.dur}; S.mz=zvel*S.dur;
-          if(S.focus&&!S.intro&&hovering()&&shots[1]&&shots[1].settle){ var qx=(hov.x-A[0]*cv.width)/(cv.width*.4), qy=(hov.y-A[1]*cv.height)/(cv.height*.4);
+          if(S.focus&&!S.intro&&hovering()&&shots[1]&&shots[1].settle&&!(opt.sea&&opt.sea.isWatched&&opt.sea.isWatched(S.focus.tx,S.focus.ty))){ var qx=(hov.x-A[0]*cv.width)/(cv.width*.4), qy=(hov.y-A[1]*cv.height)/(cv.height*.4);
             var mxn=Math.abs(qx)>.45&&rng()<.7?(qx>0?1:-1):0, myn=Math.abs(qy)>.5&&rng()<.6?(qy>0?1:-1):0;   // drifted a match or so off course, toward the pointer
             if(mxn||myn){ var ntx=S.focus.tx+mxn, nty=S.focus.ty+myn, dx3=mxn*TSX, dy3=myn*TSY;
               S.to={x:S.to.x+dx3,y:S.to.y+dy3,cs:S.to.cs}; S.focus={tx:ntx,ty:nty,side:S.focus.side}; if(S.ctrl) S.ctrl={x:S.ctrl.x+dx3*.5+(rng()-.5)*TSX,y:S.ctrl.y+dy3*.5+(rng()-.5)*TSY};
@@ -268,5 +276,5 @@ export function SeaCamera(root,cv,opt){ var A=opt.anchor||[.729,.49], A1=A[1], t
       if(target){ var k=1-Math.exp(-dt*4.2), tcs=(target.cs||def)*(1+.07*punch); punch*=Math.exp(-dt*2.2); cam.x+=(target.x-cam.x)*k; cam.y+=(target.y-cam.y)*k; cam.cs=Math.exp(Math.log(cam.cs)+(Math.log(tcs)-Math.log(cam.cs))*k);
         if(punch<.01&&Math.abs(target.x-cam.x)<.01&&Math.abs(target.y-cam.y)<.01&&Math.abs(cam.cs-tcs)<.05){ cam.x=target.x; cam.y=target.y; cam.cs=tcs; } }
       return cam; },
-    def:function(){ return def; }, geo:function(){ return {VH:VH,topLay:topLay,GAP:GAP,A:A.slice()}; }, exploring:exploring, setSea:function(v){ opt.sea=v; }, busy:function(){ return shots.length>0; } };
+    def:function(){ return def; }, geo:function(){ return {VH:VH,topLay:topLay,GAP:GAP,A:A.slice()}; }, exploring:exploring, setSea:function(v){ opt.sea=v; }, busy:function(){ return shots.length>0; }, resting:function(){ return !!target&&!shots.length&&!roam&&!target.cluster&&!Object.keys(pts).length; } };
 }

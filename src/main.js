@@ -1,7 +1,8 @@
 // Watchful Eye: the sea and nothing else, filling whatever holds it (a window, an iframe of any shape).
 //
 // Address options: ?seed=123 picks the sea; ?still turns off dragging and scrolling (for embeds that shouldn't take the
-// page's scroll); ?js runs the original JavaScript bots instead of Four's engine; ?timing shows the start-up timings.
+// page's scroll); ?js runs the original JavaScript bots instead of Four's engine; ?timing shows the start-up timings;
+// ?labels=0 leaves out the line that says who's playing.
 import { MiniGL, fit } from './gl/minigl.js';
 import { ScanTetrisSea } from './world/sea.js';
 import { SeaCamera } from './camera/camera.js';
@@ -11,6 +12,7 @@ import { trackPointer } from './input/pointer.js';
 import { reveal } from './reveal.js';
 import { mark, showTimings } from './debug/timing.js';
 import { readOptions } from './options.js';
+import { createCaption } from './caption.js';
 
 const opts = readOptions(location.search);
 mark('script running');
@@ -60,13 +62,13 @@ function start(legacy) {
     cinema: true, sea: T, anchor: [.5, .5], fill: .9, visW: .97, pairMax: .98, gapK: .55,
     onFocus(b) { T.focus(b.tx, b.ty, b.side); },
   });
-  window.__C = C;
+  window.__C = C; window.__sea = T;
   if (opts.still) {
     stage.classList.add('still');
     ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchstart', 'touchmove'].forEach((ev) =>
       stage.addEventListener(ev, (e) => e.stopPropagation(), true));
   }
-  const P = trackPointer(cv);
+  const P = trackPointer(cv), caption = opts.labels && wasm ? createCaption(stage) : null;
   if (!wasm) reveal.hidden = false;
 
   let t0 = performance.now(), hidden = document.hidden, drawn = false;
@@ -85,6 +87,7 @@ function start(legacy) {
     }
     const t = (now - t0) / 1000, cam = C.frame(t);
     T.frame(t, P, cam, C.def(), 6);
+    if (caption) caption(T.who(), C.resting());
     P.pressed = false;
   }
   requestAnimationFrame(loop);

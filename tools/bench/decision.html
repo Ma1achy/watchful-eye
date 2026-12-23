@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>What a decision costs</title>
+<!-- The Superposition bot's decisions timed in this browser, on one thread: ?tr= the rank's TR (0: not humanised),
+     ?full or ?small the search (else the one the watched matches of that rank have), ?seed, ?matches, ?frames. The digest is every piece
+     placed: the same as Four's own timing means the same games. The result is in
+     window.__bench and on the page. `work` is the seconds of one core a second of the match takes (COST in
+     src/engine/watched.js). Serve the site first (npm run serve); no build needed. -->
+<pre id="out">running…</pre>
+<script type="module">
+  import { WATCHED } from '../../src/engine/watched.js';
+  import { bandOf } from '../../src/match/league.js';
+  const q = new URLSearchParams(location.search), n = (k, v) => +(q.get(k) || v), tr = n('tr', 21477);
+  const w = new Worker(new URL('./decision.js', import.meta.url), { type: 'module' });
+  w.onmessage = (m) => { window.__bench = m.data; document.getElementById('out').textContent = JSON.stringify(m.data, null, 1); };
+  w.onerror = (e) => { window.__bench = { error: e.message }; };
+  w.postMessage({ seed: n('seed', 5000), matches: n('matches', 1), frames: n('frames', 1200), sw: (q.has('full') ? 'superposition' : WATCHED(q.has('small') || !tr ? 5 : bandOf(tr))) + (tr ? ' S.human.rank=' + tr : '') });
+</script>

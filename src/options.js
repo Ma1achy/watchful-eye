@@ -7,5 +7,6 @@ export function readOptions(search) {
     still: flag('still'),
     js: flag('js'),
     timing: flag('timing'),
+    labels: q.get('labels') !== '0',
   };
 }

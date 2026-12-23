@@ -9,6 +9,8 @@ import { SHAPES } from '../engine/shapes.js';
 import { createPair } from '../match/pair.js';
 import { createPainter } from './paint.js';
 import { seaSlot } from './slots.js';
+import * as watch from '../engine/watched.js';
+import { drawTR, opponentOf, bandOf } from '../match/league.js';
 
 export function ScanTetrisSea(ad,opt){
   opt=opt||{}; var gl=ad.gl, prog=ad.prog(SEA_SHADER);
@@ -42,15 +44,52 @@ export function ScanTetrisSea(ad,opt){
     if(best<0) for(var i=0;i<NP;i++){ if(i===focus&&!pin) continue; if(tileOf[i]===null){ best=i; break; } if(seen[i]<bt&&seen[i]<t){ bt=seen[i]; best=i; } }
     if(best<0) return -1; if(tileOf[best]!==null) delete byKey[tileOf[best]]; tileOf[best]=key; byKey[key]=best; seen[best]=pin?1e12:t; fresh[best]=0; return best; }
 var painter=createPainter({sheet:sheet,AW:AW,NBX:NBX}), paintPair=painter.paintPair;
-  function setFocus(tx,ty,side){ if(focus>=0){ seen[focus]=last; var OPr=pairs[focus], la=OPr.lastAx; if(la&&la[1]+la[2]>6){ OPr.PL.forEach(function(c){ c.star=last; }); OPr.star=last; } } var s=assign(tx,ty,last,true); if(s<0) s=seaSlot(tx,ty,NP); ftile=[tx,ty]; fside=side||0; pairs[s].held=0; if(s===focus) return; if(focus>=0) pairs[focus].lite(!pairs[focus].remote); focus=s; pairs[s].shallow=GOV<.75, pairs[s].lite(false,GOV>=.75); }
+  function setFocus(tx,ty,side){ if(focus>=0){ seen[focus]=last; var OPr=pairs[focus], la=OPr.lastAx; if(la&&la[1]+la[2]>6){ OPr.PL.forEach(function(c){ c.star=last; }); OPr.star=last; } } var s=assign(tx,ty,last,true); if(s<0) s=seaSlot(tx,ty,NP); ftile=[tx,ty]; fside=side||0; pairs[s].held=0; if(s===focus) return; if(focus>=0) pairs[focus].lite(!pairs[focus].remote); focus=s; focusT=last; pairs[s].shallow=GOV<.75, pairs[s].lite(false,GOV>=.75); }
   setFocus(0,0,0);
+  /* The watched matches (watched.js): the Superposition bot, played ahead out of sight and put on a tile of the sea as the camera sets
+     off for it, always where nothing can be seen to change: a tile out of view, or, in the opening shot, one kept empty until its match
+     is ready. The sea only decides who plays and where; the playing ahead and the playing back are watched.js's. */
+  var visNow=null, allVisNow=true, opening=null, focusT=0;
+  function placeWatched(h,tx,ty){ var key=tx+','+ty, old=byKey[key], slot=-1;
+    if(old!=null&&old!==focus&&!SEAW.bound[old]) slot=old;
+    else if(old===focus&&old!=null) return null;
+    else for(var i=0;i<NP&&slot<0;i++){ var k=(i+rr*7)%NP; if(k!==focus&&!(visNow&&visNow[k])&&!pairs[k].held&&!pairs[k].remote&&!SEAW.bound[k]) slot=k; }
+    if(slot<0) return null; if(tileOf[slot]!==null) delete byKey[tileOf[slot]]; if(old!=null&&old!==slot) tileOf[old]=null;
+    tileOf[slot]=key; byKey[key]=slot; seen[slot]=1e12; fresh[slot]=0; needFresh[slot]=0;
+    pairs[slot].become(h,last); watch.bind(h,slot); pairs[slot].held=last||1e-3; return slot; }
+  function upkeep(t,vis){ if(!watch.watched.on) return;
+    if(opening){ var L0=watch.ready(), so=byKey[opening.key];
+      if(so==null) opening=null;
+      else if(L0.length&&t<opening.until){ var xy=opening.key.split(','); if(so!==focus) placeWatched(L0[0],+xy[0],+xy[1]); pairs[so].hidden=false; opening=null; }
+      else if(t>=opening.until){ pairs[so].hidden=false; pairs[so].PL.forEach(function(c){ c.enterAt=t; }); opening=null; } }
+    // one that was sent to a tile the camera never came to (it was taken over on the way)
+    for(var b in SEAW.bound){ var P=pairs[b]; if(!P.held&&!vis[b]&&+b!==focus&&!wasVis[b]) needFresh[b]=1; }
+    // the match the camera is on, played by the crowd's bots (it was clicked, or nothing else was ready): its next round is played ahead
+    var F=pairs[focus], own=!SEAW.bound[focus]&&t-focusT>2&&F.bands().every(watch.plays), H=Object.values(watch.watched.heroes), mine=false;
+    H.forEach(function(h){ if(h.forSlot!=null&&(h.forSlot!==focus||h.tr[0]!==F.ratings()[0])) h.forSlot=null; if(h.forSlot===focus) mine=true; });
+    var w=watch.wants(); if(own&&!mine&&w<0&&t-focusT>4) w=watch.makeRoom(); if(w<0) return;
+    if(own&&!mine){ watch.prepare(w,{tr:F.ratings(),band:F.bands(),seed:(F.seedNow()*31+Math.floor(t*60))%1000003,forSlot:focus}); return; }
+    // who else to see: the league's players again, the higher ranks likelier (league.js), among the ranks this device can play
+    var a=drawTR(Math.random,true,watch.plays); if(a==null) return; var o=opponentOf(a,Math.random); if(!watch.plays(bandOf(o))) o=a;
+    watch.prepare(w,{tr:[a,o],band:[bandOf(a),bandOf(o)],seed:Math.floor(Math.random()*1000003)}); }
   return {
+    /* for the camera: whether a watched match is ready; whether a tile is out of view (so one can be put there); the best of those ready,
+       put on a tile; the opening shot's tile, empty until its match is ready (or `until`); how many seconds the one it's on can go on */
+    watchedReady:function(){ return typeof SEAW!=="undefined"&&SEAW.on&&watch.ready().length>0; },
+    offscreen:function(tx,ty){ var s=byKey[tx+','+ty]; return !!visNow&&!allVisNow&&(s==null||(!visNow[s]&&s!==focus)); },
+    sendWatched:function(tx,ty){ var L=watch.ready(); if(!L.length) return null; L.sort(function(a,b){ return watch.worth(b)-watch.worth(a); });
+      var slot=placeWatched(L[0],tx,ty); if(slot==null) return null; var I=pairs[slot].interest(last); I.slot=slot; return I; },
+    isWatched:function(tx,ty){ var s=byKey[tx+','+ty]; return s!=null&&!!SEAW.bound[s]; },
+    openOn:function(tx,ty,until){ var k=tx+','+ty; if(!SEAW.on||!watch.watched.on||byKey[k]==null) return; pairs[byKey[k]].hidden=true; opening={key:k,until:until}; },
+    spare:function(){ return SEAW.on&&focus>=0? watch.spare(focus) : Infinity; },
+    // who's playing in the match the camera is on (null for the JavaScript bots)
+    who:function(){ return SEAW.on&&focus>=0? {tr:pairs[focus].ratings(),watched:!!SEAW.bound[focus]} : null; },
     _pairs:pairs, _tileOf:function(i){ return tileOf[i]; }, _fresh:function(){ return freshN; }, NP:NP, slot:function(tx,ty){ return seaSlot(tx,ty,NP); }, focus:setFocus, focusSide:function(){ return fside; },
     inks:function(k){ inks=k; },
     // the director's eye. scout: what's going on in the game at a tile, if it has one; cast: put the most worth-watching game
     // that's out of sight on a tile (weighted, not always the very top), held still until the camera gets there
     scout:function(tx,ty,lead){ var s=byKey[tx+','+ty]; if(s==null||pairs[s].ff()>0) return null; var I=pairs[s].interest(last,lead); I.slot=s; return I; },
-    pool:function(){ var L=[]; for(var i=0;i<NP;i++){ if(i===focus||wasVis[i]||pairs[i].held||pairs[i].remote||pairs[i].ff()>0) continue; var I=pairs[i].interest(last); I.slot=i; L.push(I); }
+    pool:function(){ var L=[]; for(var i=0;i<NP;i++){ if(i===focus||wasVis[i]||SEAW.bound[i]||pairs[i].held||pairs[i].remote||pairs[i].ff()>0) continue; var I=pairs[i].interest(last); I.slot=i; L.push(I); }
       L.sort(function(a,b){ return b.s-a.s; }); return L; },
     /* the eye has set off for a far match: it waits for the eye (its clock stops while it's out of sight, never once it's in view), so what's about to happen there happens with the eye on it */
     holdFor:function(slot){ if(slot!=null&&pairs[slot]&&pairs[slot].remote&&!pairs[slot].held){ pairs[slot].held=last||1e-3; pairs[slot].hf=1; } },
@@ -75,8 +114,9 @@ var painter=createPainter({sheet:sheet,AW:AW,NBX:NBX}), paintPair=painter.paintP
       var vis=new Uint8Array(NP), allVis=nV>NP-2;
       if(!allVis){ for(var yy=ty0;yy<=ty1;yy++) for(var xx=tx0;xx<=tx1;xx++){ var sv=assign(xx,yy,t,false); if(sv>=0) vis[sv]=1; } } else vis.fill(1);
       if(focus>=0) vis[focus]=1;
-      for(var v=0;v<NP;v++){ if(wasVis[v]&&!vis[v]&&pairs[v].star&&t-pairs[v].star<300&&!pairs[v].remote&&tileOf[v]&&remote.length<RCAP+ACAP0()+3){ var kk=tileOf[v].split(','); pairs[v].remote=1; pairs[v].lite(false); seen[v]=1e12; remote.push({slot:v,tx:+kk[0],ty:+kk[1],at:t,anc:true,star:true}); wasVis[v]=false; continue; }   /* a star leaving view stays in play, at full fidelity, for the eye to come back to */
+      for(var v=0;v<NP;v++){ if(wasVis[v]&&!vis[v]&&pairs[v].star&&t-pairs[v].star<300&&!pairs[v].remote&&!SEAW.bound[v]&&tileOf[v]&&remote.length<RCAP+ACAP0()+3){ var kk=tileOf[v].split(','); pairs[v].remote=1; pairs[v].lite(false); seen[v]=1e12; remote.push({slot:v,tx:+kk[0],ty:+kk[1],at:t,anc:true,star:true}); wasVis[v]=false; continue; }   /* a star leaving view stays in play, at full fidelity, for the eye to come back to */
         if(wasVis[v]&&!vis[v]) needFresh[v]=1; wasVis[v]=vis[v]; if(pairs[v].held&&pairs[v].hf&&(vis[v]||t-pairs[v].held>30)){ pairs[v].held=0; pairs[v].hf=0; } if(pairs[v].held&&t-pairs[v].held>45){ pairs[v].held=0; if(seen[v]>1e11) seen[v]=t; } }
+      visNow=vis; allVisNow=allVis; if(SEAW.on) upkeep(t,vis);
       for(var nf=0,v2=0;v2<NP&&nf<3;v2++){ if(!needFresh[v2]||vis[v2]||v2===focus||pairs[v2].held||pairs[v2].remote) continue; needFresh[v2]=0; nf++;
         if(tileOf[v2]!==null){ delete byKey[tileOf[v2]]; tileOf[v2]=null; }
         pairs[v2].reseed((seedBase*31+(++freshN)*104729+v2*7919)>>>0,t); fresh[v2]=1; }
@@ -99,8 +139,9 @@ var painter=createPainter({sheet:sheet,AW:AW,NBX:NBX}), paintPair=painter.paintP
       /* and a second set that stays put: further out (twenty-five to sixty tiles), scattered, each kept playing at full fidelity until the camera gets there */
       var wantAnc=nAnc<ACAP&&nRot>=Math.min(RCAP,4);
       if((nRot<RCAP||wantAnc)&&t-(lastRemote||0)>.5){ lastRemote=t; var an=Math.random()*Math.PI*2, rd=wantAnc&&nRot>=RCAP?25+Math.random()*35:15+Math.random()*25, rtx=cx+Math.round(Math.cos(an)*rd), rty=cy+Math.round(Math.sin(an)*rd*.8), rkey=rtx+','+rty;
-        if(byKey[rkey]==null&&(rtx<tx0-1||rtx>tx1+1||rty<ty0-1||rty>ty1+1)){ var pick=-1; for(var q9=0;q9<NP;q9++){ var Q9=pairs[(q9+rr*7)%NP], qi=(q9+rr*7)%NP; if(vis[qi]||qi===focus||Q9.held||Q9.remote||Q9.ff()>0) continue; pick=qi; break; }
+        if(byKey[rkey]==null&&(rtx<tx0-1||rtx>tx1+1||rty<ty0-1||rty>ty1+1)){ var pick=-1; for(var q9=0;q9<NP;q9++){ var Q9=pairs[(q9+rr*7)%NP], qi=(q9+rr*7)%NP; if(vis[qi]||qi===focus||SEAW.bound[qi]||Q9.held||Q9.remote||Q9.ff()>0) continue; pick=qi; break; }
           if(pick>=0){ if(tileOf[pick]!==null) delete byKey[tileOf[pick]]; tileOf[pick]=rkey; byKey[rkey]=pick; seen[pick]=1e12; fresh[pick]=0; needFresh[pick]=0; pairs[pick].remote=1; pairs[pick].lite(false); remote.push({slot:pick,tx:rtx,ty:rty,at:t,anc:wantAnc&&nRot>=RCAP}); } } }   // full fidelity: the planner the camera's own game gets
+      if(SEAW.on) watch.tick(t,function(i){ return !!vis[i]; });
       var F=pairs[focus]; if((GOV<.75)!==!!F.shallow){ F.shallow=GOV<.75; F.lite(false,!F.shallow); } F.step(t,4);   /* the watched match keeps its thinking time; on a slow device it searches narrower instead */
       if(remote.length&&(GOV>.75||(rrR&1))){ var rl=t0+(budget||6)*1.6*GOV; for(var rk=0;rk<remote.length&&rk<(GOV>.9?Math.max(3,Math.ceil(RCAP/4)):2)&&now()<rl;rk++){ var RP=pairs[remote[(rk+(rrR++))%remote.length].slot]; if(RP!==F&&!RP.held&&RP.ff()<=0) RP.step(t,1.2*GOV); } }
       // the crowd: as many as the frame's budget allows, round the ring; head starts get worked off first
