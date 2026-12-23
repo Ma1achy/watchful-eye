@@ -7,6 +7,9 @@ import { inc, hot } from './garbage.js';
 import { lvOf, habits, threatFor } from './habits.js';
 import { stress, speed, missRate } from './pace.js';
 import { statOf, surface, tSlot, hasT, intents } from './reading.js';
+import { drawTR, opponentOf, bandOf } from './league.js';
+import { lightTraits } from './traits.js';
+import { goesOn, unbind, takeOver } from '../engine/watched.js';
 
 export function createPair(idx,ctx){ var seedBase=ctx.seedBase, now=ctx.now, STYLES=ctx.STYLES, G0REF=ctx.G0REF, ffQ=ctx.ffQ, ScanTetrisGame=ctx.legacy; var seed0=(seedBase+idx*7919)%1000003, round=0, ffDone=0, ff=0, roundOverAt=-1, roundStart=0, late=false, thought=false, sliceMs=2.5, gpid=0, hs=(seed0*7+13)%2147483647||1;
   function hrnd(){ hs=(hs*16807)%2147483647; return hs/2147483647; }
@@ -154,8 +157,9 @@ function pickStyles(){ var nS=STYLES.length;
   // the spread is the League's: a crowd of keen players. A match's pace is drawn around 2.9 pieces a second (most between
   // 2.3 and 3.5; under 2 is rare, 4 and up a handful), the two players close to it; skill follows from pace
   var TSTW_MAX=.5;
-  function skills(){ var base=Math.max(1.6,Math.min(4.6,2.9+.55*gz()));
-    PL.forEach(function(c){ c.pps=Math.max(1.5,Math.min(4.7,base+(hrnd()-.5)*.4)); c.skill=Math.max(.2,Math.min(1,Math.pow((c.pps-1)/3.3,.8))); c.miss=0;
+  // (that is the JavaScript bots'. In WebAssembly the players are the real league's: a rating each, and what goes with it)
+  function skills(tr){ var base=Math.max(1.6,Math.min(4.6,2.9+.55*gz())), ranked=typeof SEAW!=="undefined"&&SEAW.on, T=ranked? tr||rated() : null;
+    PL.forEach(function(c,i){ c.pps=Math.max(1.5,Math.min(4.7,base+(hrnd()-.5)*.4)); c.skill=Math.max(.2,Math.min(1,Math.pow((c.pps-1)/3.3,.8))); c.miss=0; var lt=null; if(ranked){ c.tr=T[i]; c.band=bandOf(T[i]); lt=lightTraits(c.band,gz()); c.pps=lt.pps; c.skill=lt.skill; }
       // character, independent of skill: temper (cautious..reckless), greed (cashes out..holds back-to-back for a surge),
       // neatness (messy..clean stack), nerve (-1 comes good under pressure .. +1 panics), rhythm (metronome..bursts and
       // pauses), spin-love (plain..all-spins and minis)
@@ -164,14 +168,17 @@ function pickStyles(){ var nS=STYLES.length;
       var bell=4*c.skill*(1-c.skill); c.vamp=Math.min(.6,(.04+.8*bell*bell)*(.6+.8*c.rhythm)); c.pj=0;
       // finesse: wasted inputs on the way to the right place (a step out and back, a turn and back). None at the top
       c.sloppy=c.pps<2.3&&hrnd()<.25;   // a few slow players make mistakes at all (about one in forty-odd overall); everyone else plays clean, however slow
-      c.fin=c.skill>.86? 0 : 2.3*Math.pow(1-c.skill,2.2); }); }   // finesse is movement, not a mistake: everyone below the top has some
-  function init(seed){ seed0=seed%1000003; hs=(seed0*7+13)%2147483647||1; round=0; roundOverAt=-1; roundStart=0; gpid=0; ffDone=0;
-    skills(); PL.forEach(function(c){ c.main=null; }); pickStyles(); PL.forEach(function(c){ c.g.reset(seed0); c.mode='spawn'; c.at=0; c.flash=null; c.overAt=-1; c.acts=[]; c.it=null; c.sent=0; c.call=null; c.wins=Math.floor(hrnd()*3); c.tw=c.twv=c.bump=0; c.ex=0; c.exT=0; c.enterAt=-99; c.tiltTo=-9; c.wonAt=-1; });
+      c.fin=c.skill>.86? 0 : 2.3*Math.pow(1-c.skill,2.2); if(lt){ c.fin=lt.fin; c.sloppy=lt.sloppy; if(lt.sloppy) c.nerve=Math.abs(c.nerve); } }); }
+  function rated(){ var a=drawTR(hrnd,false); return [a,opponentOf(a,hrnd)]; }   // finesse is movement, not a mistake: everyone below the top has some
+  function init(seed,tr){ seed0=seed%1000003; hs=(seed0*7+13)%2147483647||1; round=0; roundOverAt=-1; roundStart=0; gpid=0; ffDone=0;
+    skills(tr); PL.forEach(function(c){ c.main=null; }); pickStyles(); PL.forEach(function(c){ c.g.reset(seed0); c.mode='spawn'; c.at=0; c.flash=null; c.overAt=-1; c.acts=[]; c.it=null; c.sent=0; c.call=null; c.wins=Math.floor(hrnd()*3); c.tw=c.twv=c.bump=0; c.ex=0; c.exT=0; c.enterAt=-99; c.tiltTo=-9; c.wonAt=-1; });
     ff=8+Math.min(160,Math.floor(-Math.log(1-hrnd()*.9999)*22)); late=hrnd()<.22; if(late) ff=500; 
-    if((typeof SEAW!=="undefined"&&SEAW.on)){ var fresh=hrnd()<.3, pcs=fresh? 0 : 8+Math.min(160,Math.floor(-Math.log(1-hrnd()*.9999)*22)), head=Math.floor(pcs/2.9*60)+(late&&wadded&&!fresh?1800:0);   /* three in ten start from an empty board, so their openers are built on screen (the rest join mid-game) */   /* (not in the first wave: the sea comes up sooner, and the late ones come along as it plays) */ ff=0; late=false; wround=-1; wlast=null;
+    if((typeof SEAW!=="undefined"&&SEAW.on)){ var fresh=hrnd()<.3, pcs=fresh? 0 : 8+Math.min(160,Math.floor(-Math.log(1-hrnd()*.9999)*22)), head=Math.floor(pcs/((PL[0].pps+PL[1].pps)/2)*60)+(late&&wadded&&!fresh?1800:0);   /* three in ten start from an empty board, so their openers are built on screen (the rest join mid-game) */   /* (not in the first wave: the sea comes up sooner, and the late ones come along as it plays) */ ff=0; late=false; wround=-1; wlast=null;
+      if(tr) return;   // a watched match: its bots are elsewhere (watched.js), this is only who they are
       if(wadded) SEAW.replace(idx,PL[0].skill,PL[1].skill,seed0,head); else { SEAW.add(idx,PL[0].skill,PL[1].skill,seed0,head); wadded=true; } wpersona(); } }   /* about one in five is run on to its last moments: a stack near the top, or the knockout itself, so browsing the sea catches the ends of games */   // mostly early on (half within ~27 pieces), a long tail of games well into a round   // played, not drawn: the game run on quickly from its first piece
   var wadded=false, wround=-1, wlast=null;
-  function wpersona(){ PL.forEach(function(c,k){ var ap=c.flav==='cannon'?Math.max(c.setupAp||0,.8):(c.setupAp||0), gr=c.flav==='spinner'?Math.max(c.greed||0,.8):(c.greed||.5);   /* a player's flavour: the cannon builders keen on setups, the spinners greedy for back-to-back */
+  function wpersona(){ if(SEAW.bound[idx]) return;   /* the Superposition bot is what its rank makes it */
+    PL.forEach(function(c,k){ var ap=c.flav==='cannon'?Math.max(c.setupAp||0,.8):(c.setupAp||0), gr=c.flav==='spinner'?Math.max(c.greed||0,.8):(c.greed||.5);   /* a player's flavour: the cannon builders keen on setups, the spinners greedy for back-to-back */
     SEAW.persona(idx,k,[c.pps||2.5,c.aggr||.5,gr,c.neat||.5,c.nerve||0,c.vamp||.1,c.spinny||.5,ap,c.fin||0,c.sloppy?1:0,({tspin:0,quad:1,combo:2,pc:3})[c.style]||0,c.well!=null?c.well:9,c.skill||.5,c.flav==='surger'?1:0,0,0]); }); }
   // the match lives in a worker (Four's engine, the Rust bots): read what it sent, and turn its locks into the sea's events
   function wevent(e,t,light){ var c=PL[e[0]], st=c.g.st, lines=e[1], spin=e[2], pc=e[3], sent=e[5], b2b=e[6], combo=e[7];
@@ -188,7 +195,9 @@ function pickStyles(){ var nS=STYLES.length;
     if(e[4]&1) tx='ALL CLEAR'; if(tx&&b2b>=2) tx+=' · B2B ×'+(b2b-1); if(lines&&combo>=3) tx+=(tx?' · ':'')+(combo-1)+' COMBO';
     if(surge){ tx='SURGE ×'+(pb-1)+(tx?' · '+tx:''); bumpEx(c,3+Math.min(4,(pb-4)*.4),t); evt(c,'surge',t); }
     if(tx){ c.call={text:tx,atk:sent,big:sent>=6}; c.callT=t; } }
-  var hadS=false;
+  var hadS=false, wfault=false;
+  // at a round's edge, the same two players go on as the crowd's bots; what's on screen stays until their first state comes
+  function toCrowd(){ var S=SEAW.snap[idx]; unbind(idx); SEAW.replace(idx,PL[0].skill,PL[1].skill,(seed0+round+1)*31%1000003,0); if(S){ S=S.slice(); S[1]=1; S[6]=0; SEAW.snap[idx]=S; } wpersona(); }
   function wsync(t,vis){ var Q=SEAW.ev[idx];
     var onScr=SEAW.seen[idx]&&performance.now()-SEAW.seen[idx].t<500;   // a board on screen takes its events when it's drawn (flash, twist); the camera's look mustn't use them up
     var wevS=false; if(Q&&Q.length&&(vis||!onScr)){ wevS=true; var light=!vis||Q.length>3; for(var q=0;q<Q.length;q++) wevent(Q[q],t,light); Q.length=0; }
@@ -206,8 +215,13 @@ function pickStyles(){ var nS=STYLES.length;
       var bl=S[o+L.BOOK]; if(bl>0){ st.openerName=SEAW.bookNames()[bl-1]||''; st.openPlan=new Array(S[o+L.BOOK+1]); } else { st.openerName=null; st.openPlan=null; }
       if(c.mode!=='over'&&c.mode!=='won') c.mode=fl?'clear':'move'; }
     if(wround<0) wround=S[3];
-    if(S[1]===1){ if(roundOverAt<0){ var lo=S[2]>=0?1-S[2]:(S[L.HEADER]?1:0); ko(PL[lo],t); } }
-    else if(roundOverAt>=0||S[3]!==wround){ newRound(t); PL.forEach(function(c){ c.mode='move'; }); wpersona(); }
+    if(S[6]&&!wfault){ wfault=true; if(roundOverAt<0) ko(PL[S[L.HEADER]?1:0],t); }   /* stopped on an engine error (told in the console by its worker): it goes out as a knock-out and is replaced */
+    if(S[6]){ if(t-roundOverAt>2.6){ wfault=false; toCrowd(); } }
+    else if(S[1]===1){ if(roundOverAt<0){ var lo=S[2]>=0?1-S[2]:(S[L.HEADER]?1:0); ko(PL[lo],t); } }
+    else if(roundOverAt>=0||S[3]!==wround){
+      if(!goesOn(idx)){ if(wlast) SEAW.snap[idx]=wlast; toCrowd(); return; }   // the next round isn't far enough ahead to be shown whole: the crowd's bots play it
+      if(takeOver(idx)){ wround=SEAW.snap[idx][3]; newRound(t); PL.forEach(function(c){ c.mode='move'; }); wlast=null; wsync(t,vis); return; }   // and the other way about
+      newRound(t); PL.forEach(function(c){ c.mode='move'; }); wpersona(); }
     wround=S[3];
     wlast=S; }
   init(seed0);
@@ -242,7 +256,7 @@ function pickStyles(){ var nS=STYLES.length;
       if(st.pieces>4&&cells>0&&cells<=36&&h<=4&&!gar&&cells%2===0){ var pcl=(st.pcPlan&&st.pcPlan.length)||st.pcOn; s+=ax(i,1,pcl?3:c.style==='pc'?1.2:.5); if(pcl) w.push('pc'); }
       var ex=c.ex*Math.pow(.5,Math.max(0,tt-c.exT)/5); s+=ax(i,2,Math.min(3.5,Math.max(0,ex-1.5)*.45)); if(ex>6) w.push('hot');
       intents(c).forEach(function(it){ var sec=it.eta/Math.max(1,c.pps), f=Math.exp(-Math.pow((sec-ctr)/wid,2));   /* due about when the camera gets there */ s+=ax(i,1,it.w*f); if(f>.4) w.push('soon:'+it.k); });
-      s+=ax(i,3,Math.max(0,(c.pps-2.4))*.9+1.3*Math.max(0,c.skill-.5)+(c.flav==='cannon'||c.flav==='spinner'?.5:0));   // the fast, the good and the flashy are worth a look
+      s+=ax(i,3,Math.max(0,(c.pps-2.4))*.9+(c.band!=null?.5*c.band:1.3*Math.max(0,c.skill-.5))+(c.flav==='cannon'||c.flav==='spinner'?.5:0));   // the fast, the good and the flashy are worth a look
       if(c.star&&tt-c.star<300){ s+=ax(i,2,1.2+(s>3?1:0)); w.push('star'); }   /* someone it's watched do something special: it comes back for them */
       sc[i]=s; });
     var a0=PL[0], a1=PL[1], exn=function(c){ return c.ex*Math.pow(.5,Math.max(0,tt-c.exT)/5); };
@@ -253,7 +267,10 @@ function pickStyles(){ var nS=STYLES.length;
     var side=sc[1]>sc[0]?1:0, W2=pw.concat(why[side]), RANK=['cannon','tst','spin','setup','surge','pc','ko','combo','danger','dig','star','start','opener','battle','overtime','hot'], kind='';
     for(var q=0;q<RANK.length&&!kind;q++) for(var q2=0;q2<W2.length;q2++) if(W2[q2].indexOf(RANK[q])===0){ kind=RANK[q]; break; }
     this.lastAx=[axs[0][0]+axs[1][0],axs[0][1]+axs[1][1],axs[0][2]+axs[1][2],axs[0][3]+axs[1][3]]; return {s:sc[side]+.5*sc[1-side]+pair,side:side,sc:sc,why:W2,kind:kind,ax:this.lastAx}; }
-  return { PL:PL, inc:inc, hot:hot, idx:idx, interest:interest, held:0, events:EV, reseed:function(seed,t){ init(seed); this.started=false; ffQ.push(this); },
+  return { PL:PL, inc:inc, hot:hot, idx:idx, interest:interest, held:0, events:EV, shown:function(){ return wlast; }, ratings:function(){ return PL.map(function(c){ return c.tr; }); }, bands:function(){ return PL.map(function(c){ return c.band; }); }, seedNow:function(){ return seed0; },
+    // this pair becomes the two players of a watched match (bound to its slot by the caller)
+    become:function(h,t){ init(h.seed,h.tr); hadS=false; this.started=false; this.hidden=false; },
+    reseed:function(seed,t){ unbind(idx); this.hidden=false; init(seed); this.started=false; ffQ.push(this); },
     lite:function(v,deep){ PL.forEach(function(c){ c.liteBase=v||c.skill<.38; c.g.setLite(c.tunnel?true:c.liteBase); if(c.g.setDeep) c.g.setDeep(!v&&!!deep&&(c.skill>=.5||(c.kn&&c.kn[0]<c.skill*1.4))); }); },   // the match being watched may search wider (there's time: it's the only one) skill:function(){ return (PL[0].skill+PL[1].skill)/2; },
     anim:function(t){ var tt=this.last>=0?this.last:t; return roundOverAt>=0||PL.some(function(c){ return (c.overAt>=0&&tt-c.overAt<3)||tt-c.enterAt<2.5; }); },
     isLate:function(){ return late; },

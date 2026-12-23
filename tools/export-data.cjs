@@ -1,8 +1,7 @@
-// Writes the bots' data from the original JavaScript engine (src/legacy/scantetris.js): data/book.txt, the opener book
-// (openers and their continuations), and data/setups.raw.txt, its library of setup shapes. The raw shapes were made for
-// the JavaScript engine; tools/sync-engine.sh turns them into data/setups.txt (each one fired on Four's engine, the
-// ones that don't dropped, and two-spin chains generated from the ones that do). The WebAssembly bots read book.txt
-// and setups.txt at start-up; neither is compiled into the module.
+// Writes out the original JavaScript engine's data (src/legacy/scantetris.js): data/book.raw.txt, its opener book
+// (openers and their continuations), and data/setups.raw.txt, its library of setup shapes. For reference: the
+// WebAssembly bots' book and library (data/book.txt, data/setups.txt) grew out of these but are Four's own now, and
+// tools/sync-engine.sh takes them from there.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 let src = fs.readFileSync(path.join(root, 'src/legacy/scantetris.js'), 'utf8');
@@ -24,7 +23,7 @@ D.OPENERS.forEach((t) => {
   book.push(['O', 'solver', 'T', '', 1.5, 0, rows.join('/')].join('|'));
 });
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
-fs.writeFileSync(path.join(root, 'data/book.txt'), '# kind|name|kept piece|after|weight|spin rank|rows top to bottom (letters: piece, *: any piece, X: already built, .: empty)\n' + book.join('\n') + '\n');
+fs.writeFileSync(path.join(root, 'data/book.raw.txt'), '# kind|name|kept piece|after|weight|spin rank|rows top to bottom (letters: piece, *: any piece, X: already built, .: empty)\n' + book.join('\n') + '\n');
 
 // the setup library
 const g2 = m.exports.ScanTetrisGame({ seed: 1 });

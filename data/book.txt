@@ -15962,3 +15962,447 @@ C|レインボースピン · 1 · 10|T|レインボースピン · 1|1|2|...SS.
 C|レインボースピン · 1 · 10 (mirror)|T|レインボースピン · 1 (mirror)|1|2|.....ZZ.../.I.LLLZZ../.I.L....../.IOO....../XIOO..SSXX/XJJJ.SSXXX/XXXJ..XXXX/XXXXX.XXXX/XXXXX...XX/XXXXXX.XXX/XXXXX..XXX/XXXXXX.XXX
 C|レインボースピン · 1 · 11|T|レインボースピン · 1|1|2|I........./I.Z......./IZZ......L/IZOO...LLL/XXOO..JJJX/XXX...SSJX/XXXX.SSXXX/XXXX.XXXXX/XX...XXXXX/XXX.XXXXXX/XXX..XXXXX/XXX.XXXXXX
 C|レインボースピン · 1 · 11 (mirror)|T|レインボースピン · 1 (mirror)|1|2|.........I/.......S.I/J......SSI/JJJ...OOSI/XLLL..OOXX/XLZZ...XXX/XXXZZ.XXXX/XXXXX.XXXX/XXXXX...XX/XXXXXX.XXX/XXXXX..XXX/XXXXXX.XXX
+O|Polymer T-Spins / Godspin / Building Godspin|X||0.02|0|...I....../...I....../.Z.I....../ZZSIOO...J/ZTSSOOL..J/TTTSLLL.JJ
+O|Setups involving NTSD / FinT Cannon|X||0.02|0|.Z....ILLL/ZZ....ILOO/ZSST..IJOO/SSTTT.IJJJ
+O|/openers/mko|T||0.02|0|S.....ZI../SS...ZZI../JS...ZLIOO/JJJ.LLLIOO
+O|Notes|X||0.02|0|....T...../...TTTI.../S...LLIJJZ/SS.OOLIJZZ/.S.OOLIJZ.
+O|Notes #2|X||0.02|0|....T...../...TTTI.../....SSIJJZ/OO.SSLIJZZ/OO.LLLIJZ.
+O|Notes #3|X||0.02|0|....T...../...TTTI.../S...LLIZZ./SS.OOLIJZZ/.S.OOLIJJJ
+O|Using TKI|X||0.02|0|.......J../L..ZZ.SJJJ/LTTTZZSSOO/LLTIIIISOO
+O|ILJOSZ|T||0.02|0|ILLL....../ILZ......./IZZSSJJJOO/IZSS...JOO
+O|Misc|X||0.02|0|....TOOJJJ/...TTOOLSJ/..ZZTLLLSS/...ZZIIIIS
+O|Misc #2|X||0.02|0|....TLLLOO/...TTLSSOO/..ZZTSSJJJ/...ZZIIIIJ
+O|1-5th End Cannon / Overview|I||0.02|0|...J....../...J....../..JJ....../..SS....../.SSL....T./.OOL.ZZTT./.OOLL.ZZT.
+O|3回目パフェ(3rd Perfect Clear) / %I%J残し(84.76%)|J||0.02|0|LOO.....SS/LOO....SST/LL....ZZTT/IIII...ZZT
+O|4-Wide Setups / Off-center 4 Wide|X||0.02|0|T........./TT....ILLL/TZ....ILOO/ZZSS..IJOO/ZSS...IJJJ
+O|5% Cannon / Bag 1|X||0.02|0|S........./SS......../IS......../I........./I........./I.....T.LL/J..ZZTTOOL/JJJ.ZZTOOL
+O|5回目パフェ(5th Perfect Clear) / パターン1(%I%L%T/%I%J%Tホールド)(100%)|L||0.02|0|JJJZZ...../OOJTZZ..../OOTTTSS.../IIIISS....
+O|5回目パフェ(5th Perfect Clear) / パターン3(%I%J%Tホールド)(100%)|I||0.02|0|.....SSLLL/....SSTLOO/...ZZTTJOO/....ZZTJJJ
+O|ASKII Cannon / Bag 1|X||0.02|0|........S./JJ......SS/J........S/J.......TI/L......TTI/L.OO..ZZTI/LLOO...ZZI
+O|Air TSD|T||0.02|0|.J......../.JJJ....../SZZ...IIII/SSZZ.OOLLL/.S...OOL..
+O|Air TSD #2|T||0.02|0|..L......./..L......./..LL....../SZZ...IIII/SSZZ.OOJJJ/.S...OO..J
+O|Air TSD #3|T||0.02|0|.J......../.JJJ....../SZZ...IIII/SSZZ.LLLOO/.S...L..OO
+O|Air TSD #4|T||0.02|0|.....J..../.....JJJ../SZZ...IIII/SSZZ.LLLOO/.S...L..OO
+O|Air TSD #5|T||0.02|0|...L....../...L....../...LL...../S...IIIIOO/SS.JJJZZOO/.S...J.ZZ.
+O|Air TSD #6|T||0.02|0|..L......./..L......./..LL....../SZZ...IIII/SSZZ.JJJOO/.S.....JOO
+O|Aitch Stacking / First Bag|X||0.02|0|..JJJ...../L..TJZOOS./L.TTZZOOSS/LL.TZIIIIS
+O|Antifate TSD / Standard Setups|X||0.02|0|IIII....../LLL...SSOO/LTZZ.SSJOO/TTTZZ..JJJ
+O|Antifate TSD / Standard Setups #2|X||0.02|0|IIII....../JJZ...SSLL/JZZT.SSOOL/JZTTT..OOL
+O|Antifate TSD / Standard Setups #3|X||0.02|0|IIII....../TTT...SSLL/JTZZ.SSOOL/JJJZZ..OOL
+O|Antifate TSD / Standard Setups #4|X||0.02|0|IIII....../LOO...SSZJ/LOOT.SSZZJ/LLTTT..ZJJ
+O|Aromatic Bag 1 (vertical TSS)|X||0.02|0|S........./SS...ZZ.../LST...ZZ../LTT..JJJOO/LLTIIIIJOO
+O|Ascii Cannon / Bag 1|X||0.02|0|I........./I......Z../I.....ZZ../I...T.ZLS./J..TTOOLSS/JJJ.TOOLLS
+O|Azure / 1st Bag|X||0.02|0|.T......J./.TT.....JI/.T.....JJI/.Z......LI/ZZSS..OOLI/ZSS...OOLL
+O|Azyara Spin / First Bag|X||0.02|0|JJ......../J....SS.../J...SS...I/L....T...I/L.ZZTT.OOI/LL.ZZT.OOI
+O|Azyara Spin / First Bag #2|X||0.02|0|JJ......../J....SS.../J...SS..../L....TIIII/L.ZZTT.OO./LL.ZZT.OO.
+O|BT Cannon / BT Cannon C-Spin|X||0.02|0|.Z.....OOI/ZZ...J.OOI/ZSS.TJJJLI/SS.TTTLLLI
+O|BT Cannon / Basic Opening|X||0.02|0|LLL..S..../LT...SS.OO/TTT.ZZSJOO/IIII.ZZJJJ
+O|Back Gassho #2|X||0.02|0|......TTTZ/IIII...TZZ/OOJJJ.SSZL/OO..JSSLLL
+O|Back Gassho #3|X||0.02|0|......IIII/LOOS...JJJ/LOOSS.TZZJ/LL..STTTZZ
+O|Badger TST #2|X||0.02|0|......TZZ./......TTZZ/.SS...TOOJ/SSL....OOJ/LLL.IIIIJJ
+O|Badger TST #3|X||0.02|0|......OOT./......OOTT/.SS...ZZTJ/SSL....ZZJ/LLL.IIIIJJ
+O|Badger TST #4|X||0.02|0|......JJJ./......OOJT/.SS...OOTT/SSL....ZZT/LLL.IIIIZZ
+O|Badger TST #5|X||0.02|0|......LLL./......LSST/.OO...SSTT/JOO....ZZT/JJJ.IIIIZZ
+O|Bakaimaku #2|X||0.02|0|........SS/..LLL..SSI/..LZ....JI/OOZZT...JI/OOZTTT.JJI
+O|Bakaimaku #3|X||0.02|0|........SS/..IJJ..SSZ/..IJ....ZZ/OOIJT...ZL/OOITTT.LLL
+O|Bakaimaku #4|X||0.02|0|........SS/..TTT..SSZ/..JT....ZZ/OOJJJ...ZL/OOIIII.LLL
+O|Bamboo TSM / Setup|T||0.02|0|........JI/........JI/.SS....JJI/SSLOO..ZZI/LLLOO...ZZ
+O|Bamboo TSM / Setup #2|T||0.02|0|........OO/........OO/.ZJ....SLL/ZZJJJ..SSL/ZIIII...SL
+O|Bamboo TSM / Setup #3|T||0.02|0|........LL/........ZL/.SS....ZZL/SSJJJ..ZOO/IIIIJ...OO
+O|Bank Cannon|X||0.02|0|....T...../...TT..S../....TZZSSJ/OO.LLLZZSJ/OO.LIIIIJJ
+O|Blue Dire Mondo #2|X||0.02|0|ILS......./ILSS....../ILLS....OO/ITZZ...JOO/TTTZZ..JJJ
+O|Blue Dire Mondo #3|X||0.02|0|IOO......./IOOL....../ILLL....ZJ/ISST...ZZJ/SSTTT..ZJJ
+O|Blue Dire Mondo #4|X||0.02|0|IZZ......./ISZZ....../ISSL....OO/ITSL...JOO/TTTLL..JJJ
+O|Blue Dire Mondo / Blue Dire Mondo / 1st bag|X||0.02|0|LLS......./ILSS....../ILZS....OO/IZZT...JOO/IZTTT..JJJ
+O|Blue Dire Mondo / Blue Dire Mondo / 1st bag #2|X||0.02|0|TTT......./ITSS....../ISSL....ZJ/IOOL...ZZJ/IOOLL..ZJJ
+O|Blue Dire Mondo / Blue Dire Mondo / 1st bag #3|X||0.02|0|JJT......./JTTT....../JZOO....SS/ZZOO...SSL/ZIIII..LLL
+O|Blue Dire Mondo / Blue Dire Mondo / 1st bag #4|X||0.02|0|IJJ......./IJOO....../IJOO....SS/ITZZ...SSL/TTTZZ..LLL
+O|Blue Dire Mondo / Blue Dire Mondo / 1st bag #5|X||0.02|0|IOO......./IOOZ....../IJZZ....SS/IJZT...SSL/JJTTT..LLL
+O|Blue Dire Mondo / LightBlue Dire Mondo / 1st bag|X||0.02|0|TTT......./ITSS....../ISSZZ...LL/IOOJZZ...L/IOOJJJ...L
+O|Blue Dire Mondo / LightBlue Dire Mondo / 1st bag #2|X||0.02|0|OOS......./OOSS....../JJZST...LL/JZZTTT...L/JZIIII...L
+O|Blue Dire Mondo / LightBlue Dire Mondo / 1st bag #3|X||0.02|0|IOO......./IOOZ....../IJZZS...LL/IJZTSS...L/JJTTTS...L
+O|Bobspin Triple Opener / Flat Variation|T||0.02|0|.SS......J/SS.....L.J/OO.ZZLLLJJ/OO..ZZIIII
+O|Bobspin Triple Opener / Square Variation|T||0.02|0|.SS...J.../SS....J..L/OO.ZZJJLLL/OO..ZZIIII
+O|Bogus TST #2|X||0.02|0|..SSJJ..../.SSLJI..../.LLLJI.Z../...OOIZZT./...OOIZTTT
+O|Bogus TST #3|X||0.02|0|..ZJJJ..../.ZZSSJ..../.ZSSLL.T../...OOLTTT./...OOLIIII
+O|Bogus TST #4|X||0.02|0|..SSOO..../.SSLOO..../.LLLZJ.T../...ZZJTTT./...ZJJIIII
+O|Bogus TST #5|X||0.02|0|..ZJOO..../.ZZJOO..../.ZJJSS.L../...SSLLLT./...IIIITTT
+O|Borg Cube / Bag 1|X||0.02|0|TTT......J/IT.......J/I....SZZJJ/IOO..SSZZL/IOO...SLLL
+O|C-Spin / C-Spin Opener|X||0.02|0|JJ.......I/J........I/J.TTT....I/L..TS....I/L.ZZSS..OO/LL.ZZS..OO
+O|C-Spin / C-Spin Opener #2|X||0.02|0|..TTT....I/L..TS..OOI/L.ZZSSJOOI/LL.ZZSJJJI
+O|C-Spin / C-Spin Opener #3|I||0.02|0|JJ......../J........./J.TTT...../L..TS...../L.ZZSS..OO/LL.ZZS..OO
+O|C-Spin / C-Spin Opener #4|X||0.02|0|......S..I/L..TTTSSJI/L.ZZTOOSJI/LL.ZZOOJJI
+O|C-Spin / C-Spin Opener Continuations / Fractal|X||0.02|0|JJ......../J........./J.TTT...../L..TS.OO../L.ZZSSOO../LL.ZZSIIII
+O|CT Scan Stacking / 1st bag|X||0.02|0|....SS..I./...SSTTTI./.....JTZI./OO...JZZIL/OO..JJZLLL
+O|CT Scan Stacking / 1st bag #2|X||0.02|0|....SS..Z./...SSLLZZ./.....JLZT./OO...JLTTT/OO..JJIIII
+O|Camel / Bag 1|X||0.02|0|.....T..I./.Z..TT..I./ZZ...TLLIJ/ZSS..OOLIJ/SS...OOLJJ
+O|Can Opener|T||0.02|0|.SS..LLL../SS...L..../OOJ.ZZIIII/OOJJJZZ...
+O|Can Opener #2|X||0.02|0|....T...../.SSTTLLL../SS..TL..../OOJ.ZZIIII/OOJJJZZ...
+O|Can Opener #3|X||0.02|0|.SS..LLL../SSTTTL..../OOJTZZIIII/OOJJJZZ...
+O|Can Opener / Alternate First Bag|T||0.02|0|.....L..../.SS..L..../SS...LL.../OOJ.ZZIIII/OOJJJZZ...
+O|Can Opener / First Bag|T||0.02|0|.SS..LLL../SS.JJL..../OO.JZZIIII/OO.J.ZZ...
+O|Can Opener / First Bag #2|T||0.02|0|.SS..LLL../SSJJ.L..../OOJ.ZZIIII/OOJ..ZZ...
+O|Can Opener / First Bag #3|T||0.02|0|.SS..LLL.I/SS...L...I/OOJ.ZZ...I/OOJJJZZ..I
+O|Candle Cannon|X||0.02|0|......I.../......I.../......I.../S.....IZ../SS....ZZ../JSTTT.ZLOO/JJJT.LLLOO
+O|Carl / Bag 1|X||0.02|0|........L./ZZ....LLLI/TZZ....OOI/TTSS..JOOI/TSS...JJJI
+O|Cat cannon / First Bag|X||0.02|0|......TTT./JJ.LSZZTOO/J..LSSZZOO/J..LLSIIII
+O|Cat cannon / First Bag #2|X||0.02|0|.....SS.../....SSTTT./JJ.L.ZZTOO/J..L..ZZOO/J..LL.IIII
+O|Cat's Heart / Cats' Hearts the Family|X||0.02|0|I......JJJ/I.ZZ....SJ/IOOZZL.TSS/IOOLLLTTTS
+O|Cat's Heart / Cats' Hearts the Family #2|X||0.02|0|..L....JJJ/..LZZ...SJ/OOLLZZ.TSS/OOIIIITTTS
+O|Cat's Heart / Cats' Hearts the Family #3|X||0.02|0|ILLL....../ILZ.....OO/IZZSST.JOO/IZSSTTTJJJ
+O|Cat's Heart / Cats' Hearts the Family / C4W|X||0.02|0|......IIII/.ZJ....SLL/ZZJOO.TSSL/ZJJOOTTTSL
+O|Cat's Heart / The Two Protagonists / Centre O|T||0.02|0|......IIII/ZZ.....SLL/JZZOO..SSL/JJJOO...SL
+O|Cat's Heart / The Two Protagonists / Side O|T||0.02|0|......IIII/..LS...JJJ/OOLSS..ZZJ/OOLLS...ZZ
+O|Center C-Spin #2|X||0.02|0|LS.....ZZ./LSS....JZZ/LLSTTT.JOO/IIIIT.JJOO
+O|Center C-Spin #3|X||0.02|0|JJ.....OO./JZZ....OOL/JTZZSS.LLL/TTTSS.IIII
+O|Chainsaw / Bag 1|X||0.02|0|........T./.S.....TT./.SS.....T./OOS..LLLZJ/OO...L.ZZJ/IIII...ZJJ
+O|Cheese Mouse / First Bag|X||0.02|0|LLL...T.../LZ..STTT.J/ZZ..SSOO.J/ZIIIISOOJJ
+O|Cheese Stacking|X||0.02|0|OO......../OO...ZZ.../T....JZZL./TTSS.JLLL./TSS.JJIIII
+O|Chocobar / First Bag|X||0.02|0|.SS......./SSZZ...OOJ/LLLZZ.TOOJ/LIIIITTTJJ
+O|Chocobar / First Bag #2|X||0.02|0|.ZZ......./OOZZ...SLL/OOJJJ.TSSL/IIIIJTTTSL
+O|Chocobar / First Bag #3|X||0.02|0|.ZJ......./ZZJS...LLL/ZJJSS.TLOO/IIIISTTTOO
+O|Chocobar / First Bag #4|X||0.02|0|.LL......./OOLS...JJJ/OOLSS.TZZJ/IIIISTTTZZ
+O|Chocobar / First Bag #5|X||0.02|0|.SS......./SSZZ...TLL/OOJZZ.TTTL/OOJJJIIIIL
+O|Clock PC #2|X||0.02|0|.......T../IS.....TT./ISS....TLL/IJSZZ..OOL/IJJJZZ.OOL
+O|Clock PC #3|X||0.02|0|.......S../JJ.....SS./JOO....LST/JOOZZ..LTT/IIIIZZ.LLT
+O|Clock PC #4|X||0.02|0|.......T../JJ.....TT./JOO....TSS/JOOZZ..SSL/IIIIZZ.LLL
+O|Clock PC #5|X||0.02|0|.......T../LS.....TT./LSS....TOO/LLSZZ..JOO/IIIIZZ.JJJ
+O|Cloudy and Later Sunny / Overview|X||0.02|0|.TZZ....../TTTZZJJJS./I......JSS/I......OOS/I......OOL/I......LLL
+O|Corail / Bag 1|X||0.02|0|ZZ......../IZZ.....LL/IJJ....SSL/IJOO..SSTL/IJOO...TTT
+O|Corail / Bag 1 #2|X||0.02|0|ZZ......../IZZ.....SS/IOO....SSJ/IOOL..TTTJ/ILLL...TJJ
+O|Corail / Bag 2 and Finesse fix|X||0.02|0|..S......./ZZSS....../IZZS....LL/IJJ......L/IJOO....TL/IJOO...TTT
+O|Crimson Balrog / 1st bag|X||0.02|0|...IJJ..../...IJ...../...IJ...../..SIL....T/OOSSL.ZZTT/OO.SLL.ZZT
+O|Crowbar / Crowbar v2 / First Bag|X||0.02|0|........S./JJZ.....SS/JZZT.....S/JZLTT...OO/LLLTIIIIOO
+O|Cyan / Bag 1|X||0.02|0|...SS...../JJSS.....I/JZZ....LLI/JTZZ..OOLI/TTT...OOLI
+O|Cyan / Bag 1 #2|X||0.02|0|...SS...../ZZSS.....I/LZZ....OOI/LTTT..JOOI/LLT...JJJI
+O|Cycle DT|T||0.02|0|I........./I........./IJLS.....Z/IJLSSOO.ZZ/JJLLSOO.Z.
+O|DC-Spin / First Bag|X||0.02|0|I.......S./IOO.TTT.SS/IOOLJT.ZZS/ILLLJJJ.ZZ
+O|DDT Cannon #2|X||0.02|0|.....T..../I...TTT.../I....LLLS./IOO.JLZZSS/IOO.JJJZZS
+O|DT Cannon Well n((( #2|X||0.02|0|.......ZI./......ZZI./...JJJZTI./.....JTTI./OO...SSTL./OO..SSLLL.
+O|Deagle / Bag 1|X||0.02|0|ZZ.......J/IZZ......J/IT....SSJJ/ITT..SSLOO/IT...LLLOO
+O|Deagle / Bag 1 #2|X||0.02|0|IT.......J/ITT......J/IT....ZZJJ/ISS..OOZZL/SS...OOLLL
+O|Deagle / Bag 1 #3|X||0.02|0|ZZ.......I/TZZ......I/TT....OOLI/TSS..JOOLI/SS...JJJLL
+O|Denture Stacking / First Bag|L||0.02|0|.........T/OO...S..TT/OOJJJSSZZT/IIIIJ.S.ZZ
+O|Dolphin|X||0.02|0|.......OO./I.....TOO./I.....TTSS/IJJJZZTSSL/I..J.ZZLLL
+O|Double Triple Cannon Setups / Similar DT Attack|X||0.02|0|...JJJ...I/S...ZJLLLI/SS.ZZTLOOI/.S.ZTTTOOI
+O|Double Triple Cannon Setups / Similar DT Attack #2|X||0.02|0|....T...../...TT....I/S...TLJJJI/SS.OOLZZJI/.S.OOLLZZI
+O|Double Triple Cannon Setups / Similar DT Attack #3|X||0.02|0|....T...../...TTI..../S...TILJJJ/SS.OOILZZJ/.S.OOILLZZ
+O|Duck Tss / First Bag 36% with mirror|T||0.02|0|..OO....../..OOZZ...I/...SSZZLLI/J.SS....LI/JJJ.....LI
+O|Duck Tss / First Bag 36% with mirror #2|X||0.02|0|..OO....../..OOZZ...I/TTTSSZZLLI/JTSS....LI/JJJ.....LI
+O|Elephant Stacking / 1st Bag|X||0.02|0|........JJ/LLL.....JI/LZ....SSJI/ZZT..SSOOI/ZTTT...OOI
+O|Elephant Stacking / 1st Bag #2|X||0.02|0|........JJ/TTT.....JI/LT....SSJI/LZZ..SSOOI/LLZZ...OOI
+O|Elephant Stacking / 1st Bag #3|X||0.02|0|........OO/LLL.....OO/LT....SSZJ/TTT..SSZZJ/IIII...ZJJ
+O|Emilia Cannon|X||0.02|0|.T......../ITT......./IT...SSZZ./IOO.SSLJZZ/IOO.LLLJJJ
+O|Emilia Cannon / The Build / First bag|X||0.02|0|.T......../ITT......./IT...ZJLS./IOO.ZZJLSS/IOO.ZJJLLS
+O|Eternal 6-3 / Overview|X||0.02|0|I.T......./ITTTZJ.LS./IOOZZJ.LSS/IOOZJJ.LLS
+O|Eternal return / 1st Bag|X||0.02|0|S........./SS......../TS......../TT.......I/TLL....ZJI/OOL...ZZJI/OOL...ZJJI
+O|Eternal return / 1st Bag #2|X||0.02|0|T........./TT......../TZ......../ZZ.......I/ZSS....OOI/SSL...JOOI/LLL...JJJI
+O|Eternal return / 1st Bag #3|X||0.02|0|T........./TT......../TZ......../ZZ.......J/ZLL....SSJ/OOL...SSJJ/OOL...IIII
+O|Eternal return / Overview|X||0.02|0|S........./SS......../TS......../TT.......I/TZJ....LLI/ZZJ...OOLI/ZJJ...OOLI
+O|Exoq|X||0.02|0|.SS......./SST......./JTTT....../JJJOO...../LLLOO..ZZ./LIIII...ZZ
+O|Exoq #2|X||0.02|0|.JJ......./LJI......./LJIS....../LLISS...../OOITS..ZZ./OOTTT...ZZ
+O|Exoq #3|X||0.02|0|.OO......./IOO......./ISLL....../ISSLJ...../ITSLJ..ZZ./TTTJJ...ZZ
+O|Exoq #4|X||0.02|0|.LL......./OOL......./OOLS....../JJTSS...../JTTTS..ZZ./JIIII...ZZ
+O|Exoq #5|X||0.02|0|.SS......./SSL......./LLLT....../OOTTT...../OOJJJ..ZZ./IIIIJ...ZZ
+O|Exoq #6|X||0.02|0|.OO......./IOO......./ITTT....../IJTSS...../IJSSL..ZZ./JJLLL...ZZ
+O|Exoq / 1st bag|X||0.02|0|.SS......./SST......./ITTT....../IJJLL...../IJOOL..ZZ./IJOOL...ZZ
+O|Exoq / 1st bag #2|X||0.02|0|.SS......./SST......./ITTT....../ILOOJ...../ILOOJ..ZZ./ILLJJ...ZZ
+O|Exoq / 1st bag #3|X||0.02|0|.OO......./IOO......./ILLS....../IJLSS...../IJLTS..ZZ./JJTTT...ZZ
+O|Exoq / 1st bag #4|X||0.02|0|.OO......./IOO......./ILLL....../ILJJJ...../ISSTJ..ZZ./SSTTT...ZZ
+O|Extra T-Spin Cannon / Build Order / First Bag|X||0.02|0|T........./TT......../T......S.I/LOOJ...SSI/LOOJ..ZZSI/LLJJ...ZZI
+O|F-Spin / First bag|X||0.02|0|........T./...I...TTT/LS.I....ZJ/LSSIOO.ZZJ/LLSIOO.ZJJ
+O|Falling Tower / 1st Bag|X||0.02|0|.JJJ....../.SSJ.....I/SS....TTTI/OOZZ...TLI/OO.ZZ.LLLI
+O|Fiddlesworth / Single-Triple-Single / T-Spin Single|T||0.02|0|IJJ....OO./IJ....LOO./IJSS..LZZ./ISS...LLZZ
+O|Firefighter Stacking / 1st Bag|X||0.02|0|........J./........J./ZZ.....JJI/TZZ....LLI/TTSS..OOLI/TSS...OOLI
+O|Firefighter Stacking / 1st Bag #2|X||0.02|0|........L./........L./ZZ.....JLL/TZZ....JOO/TTSS..JJOO/TSS...IIII
+O|Fractal / Empty Field Setup|X||0.02|0|T........./TT......../T........./ZZ.S....../LZZSS...../L...SJJJOO/LL.IIIIJOO
+O|Fractal Opener|X||0.02|0|.SS......./SS......../TTT.ZZ.LLL/JT...ZZLOO/JJJ.IIIIOO
+O|Furry Cannon / First Bag|X||0.02|0|.IIII...SS/LOOJ...SST/LOOJ..ZZTT/LLJJ...ZZT
+O|Furry Cannon / First Bag #2|X||0.02|0|.IIII...SS/JJLL...SST/JOOL..ZZTT/JOOL...ZZT
+O|Gassho TSD PC #2|X||0.02|0|TTT......L/JT...ZSLLL/JJJ.ZZSSOO/IIIIZ..SOO
+O|Gesso Stacking|X||0.02|0|I........./I........./I.......L./I.....LLLJ/OOZZTTTSSJ/OO.ZZTSSJJ
+O|Gill DT #2|X||0.02|0|S........./SS....OO../LS...TOOZJ/L...TTTZZJ/LL.IIIIZJJ
+O|Glass Shard Cannon / 1st Bag|X||0.02|0|SZZ......./SSZZ..JJJ./LS.....TJ./L.....TTOO/LL.IIIITOO
+O|Godspin / Center Godspin|X||0.02|0|..LLL...../.ZL......I/ZZS.....JI/ZTSSOO..JI/TTTSOO.JJI
+O|Godspin / Center Godspin #2|X||0.02|0|.........J/.........J/........JJ/........LL/.ZOOS....L/ZZOOSS..TL/ZIIIIS.TTT
+O|Godspin / Empty Field Setup / First Bag|X||0.02|0|.........I/.........I/.........I/.........I/........SS/.Z..OO.SSJ/ZZT.OOL..J/ZTTTLLL.JJ
+O|Godspin / Empty Field Setup / First Bag #2|X||0.02|0|.Z......SS/ZZT.OO.SSJ/ZTTTOOL..J/IIIILLL.JJ
+O|Godspin / Empty Field Setup / First Bag #3|X||0.02|0|....LL..../....IL..SS/.Z..IL.SSJ/ZZT.IOO..J/ZTTTIOO.JJ
+O|Godspin / New Godspin|X||0.02|0|......SLL./I.....SSL./IJJ....SL./IJOO..TZZ./IJOO.TTTZZ
+O|Godspin / New Godspin #2|X||0.02|0|......OOJ./I.....OOJ./ILS....JJ./ILSS..TZZ./ILLS.TTTZZ
+O|Godspin / New Godspin #3|X||0.02|0|......JJJ./I.....ZZJ./IOO....ZZ./IOOL..SST./ILLL.SSTTT
+O|Godspin / New Godspin #4|X||0.02|0|......LLL./I.....LOO./IZZ....OO./IJZZ..SST./IJJJ.SSTTT
+O|Godspin / New Godspin #5|X||0.02|0|......OOJ./L.....OOJ./LZZ....JJ./LLZZ..SST./IIII.SSTTT
+O|Grace System #2|T||0.02|0|SIIIIZ..../SSOOZZ..../JSOOZL..../JJJLLL....
+O|Grace System / Comparison to the Standard PC Opener|X||0.02|0|JJLLZZ..../JOOLTZZ.../JOOLTTSS../IIIITSS...
+O|Guardian Angel Spin / 1st Bag|X||0.02|0|S........./SS.......L/IS.....LLL/I...Z....J/IOOZZT...J/IOOZTTT.JJ
+O|Guzzu Nineeto p #2|L||0.02|0|IIIISS..../JJJSS...../OOJTZZ..../OOTTTZZ...
+O|Guzzu Nineeto p #3|J||0.02|0|OOSTTT..../OOSST...../LLLSZZ..../LIIIIZZ...
+O|Guzzu Nineeto p #4|J||0.02|0|IIIISS..../LOOSS...../LOOTZZ..../LLTTTZZ...
+O|H Cannon / Variant|X||0.02|0|I........./I........./I........./I.......S./JJLL...ZSS/J..LOOZZTS/J..LOOZTTT
+O|Ham Pie Cannon|T||0.02|0|..Z......./IZZ......./IZ.....LS./IOO.JJJLSS/IOO...JLLS
+O|Ham Pie Cannon #2|X||0.02|0|..Z......./IZZT....../IZTT...LS./IOOTJJJLSS/IOO...JLLS
+O|Hamburger / Mid Game Conversion|T||0.02|0|...SLL..../...SSL...I/....SL...I/ZZ.OOJ...I/.ZZOOJJJ.I
+O|Hamburger / Mid Game Conversion #2|X||0.02|0|...SLL..../...SSL...I/....SL..TI/ZZ.OOJ.TTI/.ZZOOJJJTI
+O|Hart|X||0.02|0|TTTSS...../ITSS....../IJJLL...../IJOOL..ZZ./IJOOL...ZZ
+O|Hart #2|X||0.02|0|TTTSS...../JTSS....../JJJOO...../LLLOO..ZZ./LIIII...ZZ
+O|Hart #3|X||0.02|0|JIIII...../JJJS....../LOOSS...../LOOTS..ZZ./LLTTT...ZZ
+O|Hart #4|X||0.02|0|SIIII...../SSOO....../LSOOJ...../LTTTJ..ZZ./LLTJJ...ZZ
+O|Hart / Hart / 1st bag|X||0.02|0|TTTSS...../ITSS....../ILOOJ...../ILOOJ..ZZ./ILLJJ...ZZ
+O|Hart / Hart / 1st bag #2|X||0.02|0|ISTTT...../ISST....../IJSLL...../IJOOL..ZZ./JJOOL...ZZ
+O|Hart / Hart / 1st bag #3|X||0.02|0|OOLLL...../OOLS....../JJTSS...../JTTTS..ZZ./JIIII...ZZ
+O|Hart / Hart / 1st bag #4|X||0.02|0|JIIII...../JJJT....../LSTTT...../LSSOO..ZZ./LLSOO...ZZ
+O|Hart / Hart / Overview|X||0.02|0|IJJSS...../IJSS....../IJLLL...../ITLOO..ZZ./TTTOO...ZZ
+O|Hart / Hart v2 / 1st bag|X||0.02|0|TTTSS...../ITSS....../IZZLL...../IJZZL...OO/IJJJL...OO
+O|Hart / Hart v2 / 1st bag #2|X||0.02|0|TTTSS...../ITSS....../ILJJJ...../ILZZJ...OO/ILLZZ...OO
+O|Hart / Hart v2 / 1st bag #3|X||0.02|0|ZZTTT...../IZZT....../IJJSS...../IJSSL...OO/IJLLL...OO
+O|Hart / Hart v2 / 1st bag #4|X||0.02|0|JIIII...../JJJS....../LLLSS...../LTZZS...OO/TTTZZ...OO
+O|Hijiki DT #2|X||0.02|0|..S......./OOSS....../OOLS...JJJ/LLLZZ...TJ/IIIIZZ.TTT
+O|Horse Opener / Setup|X||0.02|0|.....T.LLL/....TTTL../JJJIIIIOO./..JZ..SOO./..ZZ..SS../..Z....S..
+O|Hyper Fractal / 7 Piece Opening|X||0.02|0|....OO..../....OO..../....ZS...I/...ZZSS.TI/...ZLJSTTI/..LLLJJJTI
+O|I Base MKO (TETPC Edition)|T||0.02|0|......ZJJJ/.L...ZZSSJ/.L...ZSSOO/.LL.IIIIOO
+O|Initiate Bridge|T||0.02|0|I........./IJJ......./IJ...ZS.../IJL.ZZSSOO/LLL.Z..SOO
+O|Interchangeable Shapes / 6 piece setups / Grace System|T||0.02|0|..LLLJJJ../..LZOOSJ../..ZZOOSS../..ZIIIIS..
+O|Interchangeable Shapes / 6 piece setups / Grace System #2|T||0.02|0|..SIIIIZ../..SSOOZZ../..JSOOZL../..JJJLLL..
+O|Intspin / First Bag|X||0.02|0|.....JJJ../.Z.....J.I/ZZ....OO.I/ZSST..OOLI/SSTTT.LLLI
+O|Izanagi / 1st Bag|X||0.02|0|.SS......./SS......../ZZ......../IZZ.....L./IT......L./ITT..OOJLL/IT...OOJJJ
+O|Izanagi / 1st Bag #2|X||0.02|0|.SS......./SS......../ZZ......../IZZ.....J./IT......J./ITT..OOJJL/IT...OOLLL
+O|Jigsaw PC Loop / Build order / First bag|L||0.02|0|IZZ......./ITZZ....../ITTSSOOJJJ/ITSS.OO..J
+O|Juice Stacking|X||0.02|0|.........Z/.......LZZ/T....OOLZJ/TTSS.OOLLJ/TSS.IIIIJJ
+O|Kampo Stacking / Bag 1|X||0.02|0|T........./TT....JJLL/TZ....JOOL/ZZSS..JOOL/ZSS...IIII
+O|Keymo opener / First bag|X||0.02|0|I........./I........./I......SLL/I..Z...SSL/OOZZT..JSL/OOZTTT.JJJ
+O|LHSD|L||0.02|0|......J.../I.....J.../I....JJ.../IZZTTTSSOO/I.ZZTSS.OO
+O|Lime Stacking / First Bag|I||0.02|0|......SS../L....SSJ../L.ZZTTTJOO/LL.ZZTJJOO
+O|Luck TST #2|X||0.02|0|........OO/IJJ.....OO/IJ......SS/IJTZZ..SSL/ITTTZZ.LLL
+O|MCD Spin / Alternative|X||0.02|0|.JJ......./.J....T..I/SJ.ZZTTT.I/SS..ZZLOOI/.S..LLLOOI
+O|MCD Spin / Alternative #2|X||0.02|0|.JJ......I/.J......ZI/SJ.LL..ZZI/SS..LOOZTI/.S..LOOTTT
+O|MCD Spin / Alternative #3|X||0.02|0|.JJ......./.J....Z..I/SJ.LLZZOOI/SS..LZTOOI/.S..LTTT.I
+O|MCD Spin / Alternative #4|X||0.02|0|.JJ......./.J......T./SJ.IIIIZTT/SS..OOZZTL/.S..OOZLLL
+O|MCD Spin / Alternative #5|X||0.02|0|.JJ..T..../.J...TT.../SJ.LLTZOO./SS..LZZOO./.S..LZIIII
+O|MD-PC / First bag|X||0.02|0|LS......../LSS......./LLS......./JJJ......T/OOJ...ZZTT/OOIIII.ZZT
+O|MDF / First bag / Variations|T||0.02|0|....IIII../ZZ...SLL../JZZ..SSLOO/JJJ...SLOO
+O|MDF / First bag / Variations #2|T||0.02|0|....IIII../JJ...SZZ../JOO..SSZZL/JOO...SLLL
+O|MDPC / First Bag|T||0.02|0|........S./I.......SS/ILJ.ZZ...S/ILJJJZZ.OO/ILL.....OO
+O|MIRROR / 1st bag|T||0.02|0|....S...../....SS...I/JJ...S..LI/JOO.ZZLLLI/JOO..ZZ..I
+O|Magellan P System #2|T||0.02|0|.......JJJ/...OOLLLSJ/...OOLZZSS/...IIIIZZS
+O|Magellan P System #3|T||0.02|0|.......SSZ/...OOJSSZZ/...OOJJJZL/...IIIILLL
+O|Magellan P System #4|T||0.02|0|.......OOJ/...LSZZOOJ/...LSSZZJJ/...LLSIIII
+O|Magellan P System #5|T||0.02|0|.......SLL/...JJZZSSL/...JOOZZSL/...JOOIIII
+O|Mainspring Tower / King Crimson Version|X||0.02|0|LOO......I/LOO......I/LL.......I/T........I/TT......ZJ/TSS....ZZJ/SS.....ZJJ
+O|Mainspring Tower / TST Tower Version|X||0.02|0|LOO......I/LOO......I/LL.......I/ZZ.......I/TZZ......J/TT.....SSJ/T.....SSJJ
+O|Mandelbrot / Bag 1|X||0.02|0|J........./JJJ.....S./ILLL....SS/ILZ......S/IZZT....OO/IZTTT...OO
+O|Mandelbrot / Bag 1 #2|X||0.02|0|J........./JJJ.....S./ITTT....SS/ILT......S/ILZZ....OO/ILLZZ...OO
+O|Mandelbrot / Bag 1 #3|X||0.02|0|L........./LZZ.....S./LLZZ....SS/JJT......S/JTTT....OO/JIIII...OO
+O|Mandelbrot / Bag 1 #4|X||0.02|0|J........./JJJ.....S./IIII....SS/LLL......S/LTZZ....OO/TTTZZ...OO
+O|Mao-lstrom / First Bag|X||0.02|0|J........./JJJ......./I......Z../I.....ZZLL/I..SSTZOOL/I.SSTTTOOL
+O|Mechanical Hearts / Setups / Hearts openings|X||0.02|0|........OO/........OO/.........I/JJZ...SS.I/JZZT.SSL.I/JZTTTLLL.I
+O|Mechanical Hearts / Setups / Staircase opening|X||0.02|0|.....S.T../.....SSTT./JJZ...STOO/JZZ..LLLOO/JZ...LIIII
+O|Mechanical Hearts / Setups / Staircase opening #2|X||0.02|0|.....S.I../.....SSIT./JJZ...SITT/JZZ..OOITL/JZ...OOLLL
+O|Mechanical Hearts / Setups / Staircase opening / Compromise staircase opening|X||0.02|0|.........Z/........ZZ/.......TZI/LLL...TTJI/LSS..OOTJI/SS...OOJJI
+O|Mechanical Hearts / Setups / Staircase opening / Compromise staircase opening #2|X||0.02|0|.........I/........TI/.......TTI/LLL...ZJTI/LSS..ZZJOO/SS...ZJJOO
+O|Mechanical Hearts / Setups / Staircase opening / Compromise staircase opening #3|X||0.02|0|.........T/........TT/.......JJT/LLL...ZJOO/LSS..ZZJOO/SS...ZIIII
+O|Mechanical TSD Setups / Mechanical TSD v1 / First Bag|X||0.02|0|......TOOI/...ZZTTOOI/....ZZTJLI/.....SSJLI/....SSJJLL
+O|Mechanical TSD Setups / Mechanical TSD v2 / Notes|X||0.02|0|LOO......./LOO......I/LL...SSZJI/TTT.SSZZJI/.T....ZJJI
+O|Meteor's Path / Meteor's Path / Bag 1|X||0.02|0|...SS...../ZZSS....../TZZ...JJLL/TT....JOOL/T.IIIIJOOL
+O|Meteor's Path / Meteor's Path / Bag 1 #2|X||0.02|0|...SS...../ZZSS....../TZZ...LOOJ/TT....LOOJ/T.IIIILLJJ
+O|Meteor's Path / Meteor's Path Reworked / Bag 1|X||0.02|0|..SS....../.SS......./JJ.Z....../J.ZZ.I..../JTZLLI..../TTOOLI..../.TOOLI....
+O|Meteor's Path / Meteor's Path Reworked / Bag 1 #2|X||0.02|0|..SS....../.SS......./JJ.L....../J.TL.I..../JTTLLI..../ZZTOOI..../.ZZOOI....
+O|Meteor's Path / Meteor's Path v2 / Bag 1|X||0.02|0|.........I/.........I/ZZ.......I/TZZ....JJI/TT.SS.LJOO/T.SSLLLJOO
+O|Meteor's Path / Meteor's Path v3 / Bag 1|X||0.02|0|T........./TT.....J.I/T...S..J.I/OOZZSSJJLI/OO.ZZSLLLI
+O|Meteor's Path / Meteor's Path v3 / Bag 1 #2|X||0.02|0|T........./TT.....L.I/T...S..L.I/OOZZSSJLLI/OO.ZZSJJJI
+O|Meteor's Path / True Meteor's Path / Bag 1|X||0.02|0|..I.....Z./S.IJJLLZZ./SSIJOOLZT./.SIJOOLTTT
+O|Meteor's Path / True Meteor's Path / Bag 1 #2|X||0.02|0|..I.....Z./S.ILOOJZZ./SSILOOJZT./.SILLJJTTT
+O|More’s Gassho #2|X||0.02|0|JJ......SS/J...ZOOSSL/JT.ZZOOLLL/TTTZ..IIII
+O|Nakamuraa's Voracity / First Bag (SDPC Base, TSS)|T||0.02|0|........S./I.......SS/ILJ......S/ILJJJZZ.OO/ILL...ZZOO
+O|Nakamuraa's Voracity / First Bag (SDPC Base, TSS) #2|X||0.02|0|........S./J.......SS/JJJ...TZZS/OOLLLTTTZZ/OOL...IIII
+O|New Moon Stacking #2|X||0.02|0|.OO.....ZI/.OOJT..ZZI/.SSJTT.ZLI/SSJJT.LLLI
+O|Okey-Cannon / Different Order of Z Placements|X||0.02|0|.........I/.........I/.......SSI/......SSTI/.......ZTT/OOJ...ZZTL/OOJJJ.ZLLL
+O|Okey-Cannon / Other Placements - same Result|X||0.02|0|.........I/.........I/.........I/........TI/..SS...ZTT/JSSOO.ZZTL/JJJOO.ZLLL
+O|Okey-Cannon / Other Placements - same Result #2|X||0.02|0|.........I/.........I/.........I/........ZI/..LS...ZZT/OOLSS.JZTT/OOLLS.JJJT
+O|Okey-Cannon / Other Placements - same Result #3|X||0.02|0|.......SS./OO....SSZ./OO.....ZZT/LLL...JZTT/LIIII.JJJT
+O|Okey-Cannon / Other Placements - same Result #4|X||0.02|0|.........I/.........I/.........I/S.......TI/SS.....ZTT/JS.OO.ZZTL/JJJOO.ZLLL
+O|Old Freezer / Additional setups and continuations / First bag skimming pattern|X||0.02|0|.J......../.JI.....SS/JJI....SST/OOILLLZZTT/OOIL...ZZT
+O|Omnispin / Bag 1|X||0.02|0|.......T../......TTT./I.......S./IJJLL...SS/IJOOL..ZZS/IJOOL...ZZ
+O|Omnispin / Bag 1 #2|X||0.02|0|.......T../......TTT./I.......S./ILOOJ...SS/ILOOJ..ZZS/ILLJJ...ZZ
+O|Organic MTP #2|X||0.02|0|.......OO./I......OO./I.....LLLJ/I.TZZ.LSSJ/ITTTZZSSJJ
+O|Organic MTP #3|X||0.02|0|.......OO./I......OO./I.....ZZLL/I.SST.JZZL/ISSTTTJJJL
+O|PT Stacking / PT Stacking / 1st bag|X||0.02|0|.JJJ.....T/.SSJ..ZZTT/SSLOO..ZZT/LLLOO.IIII
+O|PT Stacking / True PT Stacking / 1st bag|X||0.02|0|JJSS....../JSS......T/JLL.....TT/OOL....ZZT/OOL.IIIIZZ
+O|Parity / Sidestacked 4 Wide|X||0.02|0|..T......./STTLLL..../SSTLOO..../JSZZOO..../JJJZZIIII.
+O|Parity / Sidestacked 4 Wide #2|X||0.02|0|.....T..../LLL.TT..../LZOOST..../ZZOOSSJ.../ZIIIISJJJ.
+O|Perfect Clear Setups / Line Perfect Clear / Opener A|X||0.02|0|T...ZJ..../TT.ZZJ..LL/TSSZJJ.OOL/SSIIII.OOL
+O|Perfect Clear Setups / Line Perfect Clear / Opener A #2|X||0.02|0|T...ZI..../TT.ZZI..OO/TSSZLI.JOO/SSLLLI.JJJ
+O|Perfect Clear Setups / Line Perfect Clear / Opener A #3|X||0.02|0|I...SS..../IL.SST..OO/ILZZTT.JOO/ILLZZT.JJJ
+O|Perfect Clear Setups / Line Perfect Clear / Opener A #4|X||0.02|0|T...LL..../TT.OOL..ZJ/TSSOOL.ZZJ/SSIIII.ZJJ
+O|Perfect Clear Setups / Line Perfect Clear / Opener B|X||0.02|0|T...ZJ..../TT.ZZJ.OO./TSSZJJ.OOL/SSIIII.LLL
+O|Perfect Clear Setups / Line Perfect Clear / Opener B #2|X||0.02|0|I...SS..../IL.SST.JJ./ILZZTT.JOO/ILLZZT.JOO
+O|Perfect Clear Setups / Line Perfect Clear / Opener B #3|X||0.02|0|T...LL..../TT.OOL.ZZ./TSSOOL.JZZ/SSIIII.JJJ
+O|Perfect Clear Setups / Line Perfect Clear / Other openers|O||0.02|0|T...ZJ..../TT.ZZJ..../TSSZJJ...L/SSIIII.LLL
+O|Perfect Clear Setups / Line Perfect Clear / Other openers #2|J||0.02|0|I...SS..../IL.SST..../ILZZTT..OO/ILLZZT..OO
+O|Perfect Clear Setups / Perfect Clear Opener|X||0.02|0|IIII....SS/LOOJ...SST/LOOJ..ZZTT/LLJJ...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener #2|X||0.02|0|IIII....SS/JJLL...SST/JOOL..ZZTT/JOOL...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener #3|X||0.02|0|JJLL....SS/JOOL...SST/JOOL..ZZTT/IIII...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener #4|X||0.02|0|LOOJ....SS/LOOJ...SST/LLJJ..ZZTT/IIII...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener #5|X||0.02|0|ILLL....SS/ILOO...SST/IJOO..ZZTT/IJJJ...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener #6|X||0.02|0|IJJJ....SS/IOOJ...SST/IOOL..ZZTT/ILLL...ZZT
+O|Perfect Clear Setups / Perfect Clear Opener / Opener variations|X||0.02|0|LLLOO....T/LSSOO...TT/SSJJJ..ZZT/IIIIJ...ZZ
+O|Perfect Clear Setups / Perfect Clear Opener / Opener variations #2|X||0.02|0|OOJJJ....T/OOLSJ...TT/LLLSS..ZZT/IIIIS...ZZ
+O|Perfect Clear Setups / Perfect Clear Opener / Opener variations #3|X||0.02|0|SIIII....T/SSLLL...TT/JSLOO..ZZT/JJJOO...ZZ
+O|Perfect Clear Setups / Yamaha Stacking|O||0.02|0|JJJ......I/LSJ.....TI/LSS..ZZTTI/LLS...ZZTI
+O|Perfect Clear Setups / Yamaha Stacking #2|X||0.02|0|OO......../OO......../JJJ......I/LSJ.....TI/LSS..ZZTTI/LLS...ZZTI
+O|Perfect Clear Setups / Yamaha Stacking #3|X||0.02|0|JJ......../JS......../JSS......I/OOS.....TI/OOL..ZZTTI/LLL...ZZTI
+O|Perfect clear / Perfect Clear Setups / Perfect Clear Opener|X||0.02|0|IJJJZZ..../IOOJTZZ.../IOOLTTSS../ILLLTSS...
+O|Pinwheel / 1st Bag|X||0.02|0|..S.....LL/..SS.....L/JJZS.....L/JZZTIIIIOO/JZTTT...OO
+O|Polymer T-Spins / Setups / Ajanba Signature|X||0.02|0|......IIII/.....Z..SS/L...ZZ.SSJ/L..TZOO..J/LLTTTOO.JJ
+O|Polymer T-Spins / Setups / Godless-spin|X||0.02|0|.........Z/........ZZ/JJ......ZI/J......LLI/JSST..OOLI/SSTTT.OOLI
+O|Prototypes|X||0.02|0|.......Z../......ZZ.I/T....JZLLI/TTSS.JOOLI/TSS.JJOOLI
+O|Pseudo-PC / Bag 1|X||0.02|0|IT....OO../ITT...OOZJ/ITSS..LZZJ/ISS.LLLZJJ
+O|Pseudo-PC / Extras / Hold Z Pseudo-TD|Z||0.02|0|......JJ../T.....JLLL/TTSS..JLOO/TSS.IIIIOO
+O|Pseudo-PC / Pseudo-TD / Bag 1|X||0.02|0|.......ZJ./......ZZJI/T.....ZJJI/TTSS..LOOI/TSS.LLLOOI
+O|Pseudo-PC / Pseudo-TD / Bag 1 #2|X||0.02|0|.......ZZ./......OOZZ/T.....OOLJ/TTSS..LLLJ/TSS.IIIIJJ
+O|QP Cannon|X||0.02|0|...ZZ....I/.LLTZZ..JI/OOLTTSS.JI/OOLTSS.JJI
+O|QP Cannon #2|X||0.02|0|...IT....Z/.OOITT..ZZ/JOOITSS.ZL/JJJISS.LLL
+O|QP Cannon #3|X||0.02|0|...OO....Z/.SSOOT..ZZ/SSJJJTT.ZL/IIIIJT.LLL
+O|QUAFECT #2|X||0.02|0|.........T/I.......TT/I....LLLST/IOO.JLZZSS/IOO.JJJZZS
+O|QUAFECT #3|X||0.02|0|.........T/I.......TT/I....ZJLST/IOO.ZZJLSS/IOO.ZJJLLS
+O|QUAFECT #4|X||0.02|0|.........T/I.......TT/I....ZJJJT/IOO.ZZSSJL/IOO.ZSSLLL
+O|QUAFECT #5|X||0.02|0|.........Z/I.......ZZ/I....SSTZJ/IOO.SSLTTJ/IOO.LLLTJJ
+O|Quick Tower / Quick Tower / Overview|T||0.02|0|..Z......./.ZZ......./.ZI.S.J.../..I.SSJJJ./..I..SLOO./..I.LLLOO.
+O|RG PC Spin / About The Opener / Bag 1|X||0.02|0|I....ZZTTT/IOO...ZZTJ/IOOL...SSJ/ILLL..SSJJ
+O|Rainbow Parfait / First Bag|X||0.02|0|...OO....T/.SSOO.L.TT/SSJJJ.LZZT/IIIIJ.LLZZ
+O|Reflective Water Special|T||0.02|0|..ZZ....../...ZZJ..../LLLSSJJJOO/L.SSIIIIOO
+O|Rigel / First Bag|X||0.02|0|......J.../......JJJ./.T......S./TTTOO...SS/LLLOO..ZZS/LIIII...ZZ
+O|S Hold PC 2|S||0.02|0|......IJJJ/......IOOJ/..TZZ.IOOL/.TTTZZILLL
+O|S and Z starts / Platform method|J||0.02|0|....S....I/...TSS...I/ZZTT.SLOOI/.ZZTLLLOOI
+O|S and Z starts / Platform method #2|J||0.02|0|....S....I/....SS...I/ZZTTTSLOOI/.ZZTLLLOOI
+O|S and Z starts / T-Spin Method|I||0.02|0|.....J..../T...SJJJL./TTZZSSOOL./T..ZZSOOLL
+O|S and Z starts / T-Spin Method #2|I||0.02|0|.....J..../....SJJJL./.TZZSSOOL./TTTZZSOOLL
+O|SAO / Bag 1|X||0.02|0|.........J/ZZ.......J/IZZ.....JJ/IT......SS/ITT..OOSSL/IT...OOLLL
+O|SAO / Bag 1 #2|X||0.02|0|.........I/ZZ.......I/TZZ.....JI/TT......JI/TSS..OOJJL/SS...OOLLL
+O|SAO / Bag 1 #3|X||0.02|0|.........I/ZZ.......I/TZZ.....LI/TT......LI/TSS..OOJLL/SS...OOJJJ
+O|SAO / Bag 1 #4|X||0.02|0|.........J/ZZ.......J/TZZ.....JJ/TT......OO/TSS..LLLOO/SS...LIIII
+O|SE Cannon|O||0.02|0|I........./I........./I........./IT......../TTS...ZZ../JTSS...ZZL/JJJS...LLL
+O|SEALspin / Bag 1|X||0.02|0|I........./I........./I.T......Z/ITTJ....ZZ/OOTJ..SSZL/OOJJ.SSLLL
+O|SIO loop / SIO loop / 1st Bag|X||0.02|0|IS......../ISS...TOO./IJSZZTTOOL/IJJJZZTLLL
+O|SIO loop / SIO loop / 1st Bag #2|X||0.02|0|JJ......../JOO...TLS./JOOZZTTLSS/IIIIZZTLLS
+O|SIO loop / SIO loop / 1st Bag #3|X||0.02|0|LS......../LSS...TJJ./LLSZZTTJOO/IIIIZZTJOO
+O|SZ 6-3 Stacking Opener|X||0.02|0|LLLI.Z..../LOOIZZ..../JOOIZSS.T./JJJISS.TTT
+O|SZDDT Cannon / Bag 1|X||0.02|0|.J......../.J......../JJ......../SIIIILLLOO/SSTTTLZZOO/.S.T...ZZ.
+O|SZDT 2 #2|X||0.02|0|....T...../...TTT...I/....LLLS.I/OO.JLZZSSI/OO.JJJZZSI
+O|SZDT 2 #3|X||0.02|0|....T...../...TTT...I/....ZJJJ.I/OO.ZZSSJLI/OO.ZSSLLLI
+O|SZDT 2 #4|X||0.02|0|....T...../...TTT...I/....SSZZ.I/OO.SSLJZZI/OO.LLLJJJI
+O|SZOdouble #2|X||0.02|0|I..ZS...../ILZZSSJ.../ILZOOSJ.T./ILLOOJJTTT
+O|SZOdouble #3|X||0.02|0|I..ZZ...../ILOOZZJ.../ILOOSSJ.T./ILLSSJJTTT
+O|SZOdouble #4|X||0.02|0|I..SS...../ILSSOOJ.../ILZZOOJ.T./ILLZZJJTTT
+O|SZOdouble #5|X||0.02|0|S..ZZ...../SSOOZZL.../JSOOLLL.T./JJJIIIITTT
+O|SZOdouble #6|X||0.02|0|I..OO...../IZZOOSS.../IJZZSSL.T./IJJJLLLTTT
+O|Sarcelle / Bag 1|X||0.02|0|OO......../OOSS.....I/LSS....ZJI/LTTT..ZZJI/LLT...ZJJI
+O|Sauce Stacking / 1st Bag|X||0.02|0|I.......Z./I......ZZ./IJ....TZLL/IJ.SSTTOOL/JJSS..TOOL
+O|Seamless TST / Overview|X||0.02|0|S........./SS......../TS......../TT..I...../TZ..I...../ZZ.LIJJJOO/ZLLLI..JOO
+O|Secret SD|X||0.02|0|........S./........SS/JJIIIITTTS/J...LZZTOO/J.LLL.ZZOO
+O|Shadow Blade|T||0.02|0|....SS.Z../...SS.ZZ.J/OOLLL.Z..J/OOLIIII.JJ
+O|Shape Openers / :3|X||0.02|0|.OO......./SOOT.....I/SSTTT....I/JSZZ.LLL.I/JJJZZL...I
+O|Shape Openers / :3 #2|X||0.02|0|.SS......./SSZZ.....I/JJJZZ....I/OOJT.LLL.I/OOTTTL...I
+O|Shape Openers / ASC Rotaiton T Washing Machine|X||0.02|0|JJ......../J........./J...L...../OOLLLIIIIZ/OOT...SSZZ/.TTT.SS.Z.
+O|Shape Openers / Chair Opener|X||0.02|0|.........T/.Z......TT/ZZ.......T/ZJJ....SSI/LJ....SS.I/LJ....OO.I/LL....OO.I
+O|Shape Openers / Chair Opener #2|X||0.02|0|.........T/.Z......TT/ZZ.......T/ZSS....JJI/SS....LJ.I/OO....LJ.I/OO....LL.I
+O|Shape Openers / Cursed Z Spin Washing Machine|X||0.02|0|.OO......Z/.OO.....ZZ/.S......ZI/TSS.....JI/TTSL....JI/TLLL...JJI
+O|Shape Openers / Filled Hearts|X||0.02|0|..T......./.TTT....../.OOJ....L./.OOJJJLLL./..ZZIIII../...ZZSS.../....SS....
+O|Shape Openers / Filled Hearts #2|X||0.02|0|..T......./.TTT....../.OOJ....L./.OOJJJLLL./..IIIISS../...ZZSS.../....ZZ....
+O|Shape Openers / Inverse Amogus|X||0.02|0|.........L/.T.....LLL/TT.......Z/ITSS....ZZ/ISS.....ZJ/IOO......J/IOO.....JJ
+O|Shape Openers / Inverted Hearts|X||0.02|0|.........T/........TT/.........T/........LL/.........L/.........L/.........Z/........ZZ/.SS.....ZJ/SS.......J/OO......JJ/OO....IIII
+O|Shape Openers / Smogus (Sideways Amogus)|X||0.02|0|.J......../IJJJTZZ.../I..TT.ZZ../ILLLTSSOO./IL..SS.OO.
+O|Shape Openers / Stair Opener|X||0.02|0|OO......../OO......../ZZ......../JZZ......./JJJ......./I.......T./I.......TT/I.....SSTL/I....SSLLL
+O|Shape Openers / T Piece|X||0.02|0|J.......Z./JJJ....ZZT/I......ZTT/I......LST/IOO....LSS/IOO....LLS
+O|Skiris Stacking / Overview|X||0.02|0|.........T/I.......TT/IZZ....LST/IJZZOO.LSS/IJJJOO.LLS
+O|Snail opener / Setup / 1st Bag|X||0.02|0|.......Z../.T....ZZ../TTT..IZJJJ/..S..I.OOJ/..SS.I.OOL/...S.I.LLL
+O|Soleil Cannon|X||0.02|0|L...S...../L...SS..../LLTTTS..../OOJTZZIIII/OOJJJZZ...
+O|Solitary Moon Stacking / 1st bag|X||0.02|0|.....SSZJ./L..TSSZZJ./L.TTOOZJJ./LL.TOOIIII
+O|Solstice / Bag 1|X||0.02|0|ZZ......OO/IZZ.....OO/ILS......J/ILSS..TTTJ/ILLS...TJJ
+O|Special Triple Triple / Triple Triple Openers / Elephant TT|X||0.02|0|........SS/.......SST/JJ.L....TT/JLLL.OOZZT/JIIIIOO.ZZ
+O|Special Triple Triple / Triple Triple Openers / Note Stacking 2|X||0.02|0|...ZZ...../..SSZZ..../.SSLT....J/.LLLTTOO.J/IIIIT.OOJJ
+O|Speedboat / The Speedboat Loop|X||0.02|0|...OO....I/.SSOOLLL.I/SSTZZLJJJI/.TTTZZ..JI
+O|Stable TST / 1st bag|X||0.02|0|.........T/........TT/.L....SZZT/.L....SSZZ/JLL....SOO/JJJ.IIIIOO
+O|Stable TST / 1st bag #2|X||0.02|0|.........T/........TT/.J....OOST/.J....OOSS/JJL....ZZS/LLL.IIIIZZ
+O|Stable TST / 1st bag #3|X||0.02|0|.........T/........TT/.J....SZZT/.J....SSZZ/JJL....SOO/LLL.IIIIOO
+O|Stickfin / Stickfin / Bag 1|X||0.02|0|........T./J......TTI/JJJ....STI/OOLLLZZSSI/OOL...ZZSI
+O|Stitch|T||0.02|0|JJ......../J...IIIIOO/JSSLLLZZOO/SS.L...ZZ.
+O|Submarine|X||0.02|0|...LL....I/.TTTLS...I/ZZTJLSSOOI/.ZZJJJSOOI
+O|Sus Opener / Alternate Build|X||0.02|0|...T....../..TTT...../.OO.Z...../.OOZZ....I/..JZL..S.I/..J.L..SSI/.JJ.LL..SI
+O|Sus Opener / Setup|X||0.02|0|...S....../..ZSS...../.ZZ.S...../.ZTTT....I/..JTL....I/..J.L..OOI/.JJ.LL.OOI
+O|T-Flip Spin / Bag 1|X||0.02|0|.......OO./I......OOT/ILLLJ...TT/ILSSJ..ZZT/ISSJJ...ZZ
+O|T-Flip Spin / Bag 1 #2|X||0.02|0|.......OO./I......OOT/IJJSS...TT/IJSSL..ZZT/IJLLL...ZZ
+O|T-Spin Snaking / STSD Snake / Empty Field Setup|X||0.02|0|...LL...../I...L...S./IJJ.L..ZSS/IJ..OOZZTS/IJ..OOZTTT
+O|TKI-3 {Alt: TKI, JP: 開幕TSD, lit: TSD Opener / Amino TSD} / Perfect DT|X||0.02|0|..J......./..J......./LJJZZ.S.../LTTTZZSSOO/LLTIIIISOO
+O|TP Cannon #2|X||0.02|0|.......JJJ/.ZIIII.OOJ/ZZSST..OOL/ZSSTTT.LLL
+O|TP Cannon #3|X||0.02|0|.......LLL/.ZIIII.LOO/ZZSST..JOO/ZSSTTT.JJJ
+O|TP Cannon #4|X||0.02|0|.......SLL/.ZZTTT.SSL/OOZZT..JSL/OOIIII.JJJ
+O|TP Cannon #5|X||0.02|0|.......JJZ/.TTTSS.JZZ/OOTSS..JZL/OOIIII.LLL
+O|TP Cannon #6|X||0.02|0|.......LLL/.TTTSS.LZJ/OOTSS..ZZJ/OOIIII.ZJJ
+O|TPC(6ラインパフェ後テンプレ) / %J-02 メープルTPC|J||0.02|0|OO......../OOL....SS./LLL.ZZSST./IIII.ZZTTT
+O|TPC(6ラインパフェ後テンプレ) / %J-02 メープルTPC #2|J||0.02|0|........LL/.ZZ....OOL/.TZZSS.OOL/TTTSS.IIII
+O|TPC(6ラインパフェ後テンプレ) / %S-02 塩焼きTPC|S||0.02|0|........I./........I./........I./........IZ/.....T..ZZ/J..OOTT.ZL/JJJOOT.LLL
+O|TST System|Z||0.02|0|T........I/TT.....OOI/TSSLLLJOOI/SS.L..JJJI
+O|TZT Cannon 3 #2|X||0.02|0|IJJ......./IJ......S./IJLLL...SS/ITLOO..ZZS/TTTOO...ZZ
+O|TZT Cannon 3 #3|X||0.02|0|TTT......./IT......S./ILOOJ...SS/ILOOJ..ZZS/ILLJJ...ZZ
+O|TZT Cannon 3 #4|X||0.02|0|TTT......./JT......S./JJJOO...SS/LLLOO..ZZS/LIIII...ZZ
+O|Table Flip / 1st Bag|X||0.02|0|.....S..../.....SS.../......SOOI/TTT..ZZOOI/JT....ZZLI/JJJ...LLLI
+O|Table Flip / 1st Bag #2|X||0.02|0|.......LLI/JJZZ..SSLI/JOOZZSSTLI/JOO...TTTI
+O|Table Flip / 1st Bag #3|X||0.02|0|.......SSI/OOZZ..SSJI/OOLZZTTTJI/LLL...TJJI
+O|Table Flip / 1st Bag #4|X||0.02|0|.......SLL/JJZZ..TSSL/JOOZZTTTSL/JOO...IIII
+O|Table Flip / 1st Bag #5|X||0.02|0|.......OOJ/LSTTTZZOOJ/LSST..ZZJJ/LLS...IIII
+O|Table Flip / 1st Bag #6|X||0.02|0|.......SLL/JJTTTZZSSL/JOOT..ZZSL/JOO...IIII
+O|Table Flip / 1st Bag #7|X||0.02|0|.......LLL/TTTSSZZLOO/JTSS..ZZOO/JJJ...IIII
+O|Table Flip / 1st Bag #8|X||0.02|0|.......OOI/TTTSSZZOOI/JTSS..ZZLI/JJJ...LLLI
+O|Table Flip / 1st Bag #9|X||0.02|0|.......OOJ/LLLSSZZOOJ/LTSS..ZZJJ/TTT...IIII
+O|Table Flip / 1st Bag #10|X||0.02|0|.....S..../.....SS.../......SLLL/TTT..ZZLOO/JT....ZZOO/JJJ...IIII
+O|Table Flip / 1st Bag #11|X||0.02|0|.....S..../.....SS.../......SOOJ/LLL..ZZOOJ/LT....ZZJJ/TTT...IIII
+O|Table Flip / 1st Bag #12|X||0.02|0|.......JJJ/OOZZ..SSTJ/OOLZZSSTTT/LLL...IIII
+O|Table Flip / 1st Bag #13|X||0.02|0|.......OOJ/LSZZ..TOOJ/LSSZZTTTJJ/LLS...IIII
+O|Table Flip / 1st Bag #14|X||0.02|0|.......TTT/JJZZ..SSTL/JOOZZSSLLL/JOO...IIII
+O|Table Flip v2 / 1st Bag|X||0.02|0|OO......../OO......../TTT..LLLS./JT...LZZSS/JJJIIIIZZS
+O|Table Flip v2 / 1st Bag #2|X||0.02|0|OO......../OO......../LLLJJJIIII/LSS..JTZZ./SS...TTTZZ
+O|Table Flip v2 / 1st Bag #3|X||0.02|0|.........J/......S..J/......SSJJ/LLL..ZZSOO/LT....ZZOO/TTT...IIII
+O|Table Flip v2 / 1st Bag #4|X||0.02|0|.OO......./.OO....SLL/TTT..ZZSSL/JT....ZZSL/JJJ...IIII
+O|Talisman|X||0.02|0|........S./.Z..OO..SS/ZZJ.OO...S/ZTJJJIIIIL/TTT....LLL
+O|Terlance’s STSD Opener #2|X||0.02|0|......Z.../...OOZZS.I/...OOZLSSI/...JLLLTSI/...JJJTTTI
+O|Terlance’s STSD Opener #3|X||0.02|0|......S.../...IOOSS.Z/...IOOTSZZ/...IJTTTZL/...IJJJLLL
+O|Terlance’s STSD Opener #4|X||0.02|0|......T.../...ISTTT.Z/...ISSOOZZ/...IJSOOZL/...IJJJLLL
+O|Terlance’s STSD Opener #5|X||0.02|0|......S.../...JJJSS.Z/...OOJTSZZ/...OOTTTZL/...IIIILLL
+O|Terlance’s STSD Opener #6|X||0.02|0|......T.../...ZZTTT.L/...JZZSLLL/...JJJSSOO/...IIIISOO
+O|Tetris stacking / Situational / Shifting the Tetris Column and Platforming|X||0.02|0|.......OOJ/.......OOJ/...LT..ZJJ/.LLLTTZZSS/IIIIT.ZSS.
+O|Theta Spin / Bag 1|X||0.02|0|.........Z/I.T...OOZZ/ILTT..OOZJ/ILT....SSJ/ILL...SSJJ
+O|Theta Spin / Bag 1 #2|X||0.02|0|.........Z/S.T...OOZZ/SSTT..OOZL/JST....LLL/JJJ...IIII
+O|Third perfect clear / Extra T setups / Main route|L||0.02|0|JJSS.....I/JSS......I/JTZZ...OOI/TTTZZ..OOI
+O|Third perfect clear / Extra T setups / Main route #2|X||0.02|0|JJSS....LI/JSS...LLLI/JTZZ...OOI/TTTZZ..OOI
+O|Thousand Cranes Cannon #2|X||0.02|0|..Z......./IZZ......./IZSS....OO/ISSLTTTJOO/ILLL.T.JJJ
+O|Tidal Waves|T||0.02|0|........S./I.......SS/I...L....S/IJJJLZZ.OO/I..JLLZZOO
+O|Tidal Waves / End SDP|X||0.02|0|........S./I.......SS/I...L.TTTS/IJJJLZZTOO/I..JLLZZOO
+O|Trinity / Chopin Signature Trinity|X||0.02|0|LLL......./LZ..S...../ZZ..SS..../Z...TS..../OO.TTT.J../OO.IIIIJJJ
+O|Trinity Opener #2|X||0.02|0|.....JJJS./LLL..OOJSS/LT...OOZZS/TTT.IIIIZZ
+O|Trinity Opener #3|X||0.02|0|.....LSZZ./TTT..LSSZZ/JT...LLSOO/JJJ.IIIIOO
+O|Trinity Opener #4|X||0.02|0|.....OOZZ./LLL..OOJZZ/LT...SSJJJ/TTT.SSIIII
+O|UT Cannon / Bag 1|X||0.02|0|.Z......../ZZSS....../ZSS.....T./LOOJ...TT./LOOJ....T./LLJJ.IIII.
+O|Unbalance DT|X||0.02|0|T........./TT...S..../T....SSJJJ/OO.LLLSZZJ/OO.LIIIIZZ
+O|Upside Down Table / 1st Bag|X||0.02|0|..SS.....I/.SS.....ZI/LOOJ...ZZI/LOOJ...ZTI/LLJJ...TTT
+O|User:Eyevy / Miscellaneous|T||0.02|0|.....OO..Z/J....OO.ZZ/JJJ...SSZL/IIII.SSLLL
+O|Veggie Cannon / 1st Bag|X||0.02|0|..SS....../ISS......T/IJJ.....TT/IJZZ.....T/IJLZZ...OO/LLL.....OO
+O|Vesper / Bag 1|X||0.02|0|.........I/..L....OOI/LLL....OOI/ZZ......SI/JZZ....TSS/JJJ...TTTS
+O|Vesper / Bag 1 #2|X||0.02|0|.........L/..Z....LLL/IZZ....JJJ/IZ......SJ/IOO....TSS/IOO...TTTS
+O|Vesper / Bag 1 #3|X||0.02|0|.........L/..Z....LLL/IZZ....TTT/IZ......TJ/IOO....SSJ/IOO...SSJJ
+O|Wayfire / Bag 1|X||0.02|0|ZZ......../IZZ....OO./I......OO./IJ......S./IJLLL..TSS/JJL...TTTS
+O|Wayfire / Bag 1 #2|X||0.02|0|ZZ......../LZZ....OO./L......OO./LL......S./JIIII..TSS/JJJ...TTTS
+O|Whirlpoo / First Bag Setups|X||0.02|0|..T......./ITTT....../IJJ....SLL/IJOO.ZZSSL/IJOO..ZZSL
+O|Whirlpoo / First Bag Setups #2|X||0.02|0|..T......./ITTT....../ILS....OOJ/ILSS.ZZOOJ/ILLS..ZZJJ
+O|XZ Cannon / First Bag / First Setup|T||0.02|0|......IIII/LS.....OOJ/LSS..ZZOOJ/LLS...ZZJJ
+O|XZ Cannon / First Bag / First Setup #2|T||0.02|0|......JJJI/OO.....SJI/OOL..ZZSSI/LLL...ZZSI
+O|Yapayapa Cannon|X||0.02|0|........SS/JJLL.ZZSST/JOOL..ZZTT/JOOL.IIIIT
+O|Yei Stacking #2|X||0.02|0|.LLL....../SLOO.....I/SSOO....TI/JSZZ...TTI/JJJZZ...TI
+O|Yei Stacking #3|X||0.02|0|.SSI....../SSLI.....T/LLLI....TT/OOJI...ZZT/OOJJJ...ZZ
+O|Yoshihiro SD Setups / Openings / SD Tetris|T||0.02|0|I....SS.../I.ZZSS..../IOOZZLJ.../IOOLLLJJJ.
+O|YouK Cannon|X||0.02|0|...SS...../..SS....../...T....../...TT...../...TLL..../.....L.JJJ/OO...L.ZZJ/OO..IIIIZZ
+O|notIFF|X||0.02|0|ILLL....../IL......Z./IJ.....ZZ./IJ..SSTZOO/JJ.SSTTTOO
+O|ジグソーPC(Jigsaw PC) / 基本形|T||0.02|0|LLL......I/LZ.......I/ZZSSOOJJJI/ZSS.OO..JI
+O|ジグソーPC(Jigsaw PC) / 基本形 #2|L||0.02|0|ZZ.......I/TZZ......I/TTSSOOJJJI/TSS.OO..JI
+O|開幕パフェ積み(Perfect Clear Opener) / 基本形|X||0.02|0|LOOJZZ..../LOOJTZZ.../LLJJTTSS../IIIITSS...
+O|開幕中開け4列REN(Center 4 wide Opener)とその後の組み方 / レベル1：JLOとISZT|X||0.02|0|.......I../.......I../LLL....IS./LOO....ISS/JOO...TZZS/JJJ..TTTZZ

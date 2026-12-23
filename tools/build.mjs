@@ -1,4 +1,5 @@
-// Bundles src/ into dist/: the page (app.js), the engine's worker (worker.js) and the ?js fallback (legacy.js).
+// Bundles src/ into dist/: the page (app.js), the crowd's worker (worker.js), the watched
+// matches' worker (watch.js) and the ?js fallback (legacy.js).
 // GLSL is imported as text. `node tools/build.mjs --watch` rebuilds on change.
 import * as esbuild from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -8,6 +9,7 @@ const common = { bundle: true, minify: true, sourcemap: true, target: ['es2020']
 const builds = [
   { ...common, entryPoints: ['src/main.js'], outfile: 'dist/app.js', format: 'esm' },
   { ...common, entryPoints: ['src/engine/worker.js'], outfile: 'dist/worker.js', format: 'iife' },
+  { ...common, entryPoints: ['src/engine/watch-worker.js'], outfile: 'dist/watch.js', format: 'iife' },
   // the engine alone, for tools/bench/engine.html
   { ...common, entryPoints: ['src/bench-entry.js'], outfile: 'dist/bench.js', format: 'esm' },
 ];

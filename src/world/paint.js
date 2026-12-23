@@ -19,7 +19,7 @@ export function createPainter(ctx){ var sheet=ctx.sheet, AW=ctx.AW, NBX=ctx.NBX;
   function paintPair(P,t,dt){ if(typeof SEAW!=="undefined"&&SEAW.on){ SEAW.seen[P.idx]={t:performance.now(),hi:!P.tn}; P.wsync(t); } var bx=(P.idx%NBX)*44, by=Math.floor(P.idx/NBX)*25;
     for(var y=0;y<25;y++){ var j=((by+y)*AW+bx)*4; sheet.fill(0,j,j+44*4); }
     var moving=false;
-    P.PL.forEach(function(c,k){ var fu=c.overAt>=0? Math.max(0,Math.min(1,(t-c.overAt-.35)/1.3)) : 0, eu=reveal.hidden? 0 : Math.min(Math.max(0,Math.min(1,(t-c.enterAt)/.85)), reveal.at? Math.max(0,Math.min(1,(performance.now()-reveal.at)/1400)) : 1),   /* after the preload every board comes in together */ su=c.wonAt>=0? Math.max(0,Math.min(1,(t-c.wonAt-.5)/1.5)) : 0;
+    P.PL.forEach(function(c,k){ var fu=c.overAt>=0? Math.max(0,Math.min(1,(t-c.overAt-.35)/1.3)) : 0, eu=reveal.hidden||P.hidden? 0 : Math.min(Math.max(0,Math.min(1,(t-c.enterAt)/.85)), reveal.at? Math.max(0,Math.min(1,(performance.now()-reveal.at)/1400)) : 1),   /* after the preload every board comes in together */ su=c.wonAt>=0? Math.max(0,Math.min(1,(t-c.wonAt-.5)/1.5)) : 0;
       if(fu>0||eu<1||su>0) moving=true; meta(bx,by,14+k,fu>0?Math.max(1,Math.round(fu*255)):0,c.fdir>0?255:0,Math.round(eu*255),su>0?Math.max(1,Math.round(su*255)):0); });
     meta(bx,by,16,moving?255:0,0,0,0);
     P.PL.forEach(function(c,k){ paintPlayer(c,bx,by,k*22,t);
